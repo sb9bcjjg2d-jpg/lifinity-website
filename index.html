@@ -2,167 +2,603 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="LIFINITY helps you organize your life, reach your goals and make meaningful progress.">
-  <title>LIFINITY — Your life. Your progress.</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LIFINITY helps you organize your life, reach your goals and make meaningful progress.">
+<title>LIFINITY — Your life. Your progress.</title>
 
-    body {
-      font-family: Inter, Arial, sans-serif;
-      background: #101713;
-      color: #f5f7f3;
-      line-height: 1.6;
-    }
+<style>
+:root {
+  --bg: #101713;
+  --panel: #17211b;
+  --panel2: #1d2a22;
+  --green: #b6dfbf;
+  --green2: #a6d9b2;
+  --text: #f5f7f3;
+  --muted: #aebbb2;
+  --border: #2d3b32;
+  --danger: #e69b9b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+header {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--text);
+  text-decoration: none;
+}
+nav { display: flex; gap: 25px; align-items: center; }
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+nav a:hover { color: var(--green); }
+.hero {
+  max-width: 1200px;
+  min-height: 70vh;
+  margin: auto;
+  padding: 90px 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.tag {
+  color: var(--green2);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+h1 {
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 1.08;
+  letter-spacing: -4px;
+  max-width: 850px;
+}
+h1 span { color: var(--green); }
+.description {
+  color: #bdc9c0;
+  font-size: 18px;
+  max-width: 540px;
+  margin: 30px 0;
+}
+.button {
+  display: inline-block;
+  background: var(--green);
+  color: #142019;
+  padding: 14px 25px;
+  border: 0;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: .2s;
+}
+.button:hover { background: #d0efd6; transform: translateY(-2px); }
+.button.secondary {
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--border);
+}
+.button.secondary:hover { background: var(--panel2); }
+.features {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 6% 100px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.feature {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.feature h2 { font-size: 19px; margin-bottom: 12px; }
+.feature p { color: var(--muted); font-size: 14px; }
+.section-heading {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 6%;
+}
+.section-heading h2 { font-size: 32px; }
+.section-heading p { color: var(--muted); margin-top: 6px; }
 
-    header {
-      max-width: 1200px;
-      margin: auto;
-      padding: 28px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #829087;
+  border-top: 1px solid #29352d;
+  font-size: 13px;
+}
 
-    .logo {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 3px;
-    }
+/* APP */
+#app {
+  display: none;
+  min-height: 75vh;
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px 6% 90px;
+}
+.app-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.eyebrow {
+  color: var(--green2);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+.app-top h2 { font-size: 30px; }
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+}
+.tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 9px 16px;
+  border-radius: 8px;
+}
+.tab.active, .tab:hover {
+  background: var(--panel2);
+  color: var(--green);
+  border-color: var(--border);
+}
+.view { display: none; }
+.view.active { display: block; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 23px;
+  min-width: 0;
+}
+.panel h3 { font-size: 18px; margin-bottom: 8px; }
+.panel p { color: var(--muted); font-size: 14px; }
+.stat {
+  font-size: 34px;
+  font-weight: 750;
+  color: var(--green);
+  margin-top: 8px;
+}
+.progress-track {
+  height: 9px;
+  background: #2b382f;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  border-radius: 20px;
+  transition: width .3s;
+}
+.action-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--green);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.list-item .item-text { min-width: 0; overflow-wrap: anywhere; }
+.list-item.done .item-text {
+  text-decoration: line-through;
+  color: #829087;
+}
+.item-actions { display: flex; gap: 7px; flex-shrink: 0; }
+.small-btn {
+  border: 1px solid var(--border);
+  background: #25342a;
+  color: var(--green);
+  border-radius: 7px;
+  padding: 6px 10px;
+}
+.small-btn.delete { color: var(--danger); }
+.add-row {
+  display: flex;
+  gap: 9px;
+  margin-top: 18px;
+}
+.add-row input {
+  flex: 1;
+  min-width: 0;
+  background: #101713;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  outline: none;
+}
+.add-row input:focus { border-color: var(--green); }
+.empty {
+  color: #829087;
+  padding: 15px 0;
+  font-size: 14px;
+}
+.back-link {
+  color: var(--green);
+  background: none;
+  border: 0;
+  margin-bottom: 20px;
+}
+.notice {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 20px;
+}
+.welcome-card {
+  background: linear-gradient(130deg, #20372a, #17211b 75%);
+  border: 1px solid #3b5743;
+  padding: 28px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+.welcome-card p { color: #c1d1c5; }
+.welcome-card h3 { font-size: 25px; margin: 5px 0; }
 
-    nav { display: flex; gap: 30px; }
-
-    nav a {
-      color: #c1ccc4;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    .hero {
-      max-width: 1200px;
-      min-height: 75vh;
-      margin: auto;
-      padding: 100px 6%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .tag {
-      color: #a6d9b2;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 12px;
-      margin-bottom: 25px;
-    }
-
-    h1 {
-      font-size: clamp(48px, 8vw, 88px);
-      line-height: 1.08;
-      letter-spacing: -4px;
-      max-width: 850px;
-    }
-
-    h1 span { color: #a6d9b2; }
-
-    .description {
-      color: #bdc9c0;
-      font-size: 18px;
-      max-width: 540px;
-      margin: 30px 0;
-    }
-
-    .button {
-      display: inline-block;
-      background: #b6dfbf;
-      color: #142019;
-      padding: 15px 28px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      transition: 0.2s;
-    }
-
-    .button:hover { background: #d0efd6; transform: translateY(-2px); }
-
-    .features {
-      max-width: 1200px;
-      margin: auto;
-      padding: 60px 6% 100px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .feature {
-      padding: 28px;
-      border: 1px solid #2d3b32;
-      border-radius: 14px;
-      background: #17211b;
-    }
-
-    .feature h2 { font-size: 19px; margin-bottom: 12px; }
-    .feature p { color: #aebbb2; font-size: 14px; }
-
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #829087;
-      border-top: 1px solid #29352d;
-      font-size: 13px;
-    }
-
-    @media (max-width: 600px) {
-      nav { gap: 12px; }
-      nav a { font-size: 12px; }
-      h1 { letter-spacing: -2px; }
-      .hero { padding-top: 70px; }
-    }
-  </style>
+@media(max-width: 650px) {
+  header { padding: 20px 5%; }
+  nav { gap: 13px; }
+  nav a { font-size: 12px; }
+  .hero { padding: 65px 6%; min-height: 65vh; }
+  h1 { letter-spacing: -2px; }
+  .grid { grid-template-columns: 1fr; }
+  .add-row { flex-direction: column; }
+  .app-top h2 { font-size: 25px; }
+}
+</style>
 </head>
+
 <body>
+<header>
+  <a class="logo" href="#" onclick="showHome(); return false;">LIFINITY</a>
+  <nav>
+    <a href="#about" onclick="showHome()">About</a>
+    <a href="#features" onclick="showHome()">Features</a>
+    <a href="#app" onclick="openApp()">My LIFINITY</a>
+  </nav>
+</header>
 
-  <header>
-    <div class="logo">LIFINITY</div>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#features">Features</a>
-    </nav>
-  </header>
+<main id="home">
+  <section class="hero" id="about">
+    <div class="tag">A new way to move forward</div>
+    <h1>Your life.<br>Your goals.<br><span>Your progress.</span></h1>
+    <p class="description">
+      Life is full of possibilities. LIFINITY helps you bring
+      structure to your everyday life, understand your goals
+      and turn meaningful ideas into real progress.
+    </p>
+    <button class="button" onclick="openApp()">Get started</button>
+  </section>
 
-  <main>
-    <section class="hero" id="about">
-      <div class="tag">A new way to move forward</div>
-      <h1>Your life.<br>Your goals.<br><span>Your progress.</span></h1>
-      <p class="description">
-        Life is full of possibilities. LIFINITY helps you bring
-        structure to your everyday life, understand your goals
-        and turn meaningful ideas into real progress.
-      </p>
-      <a class="button" href="#features">Discover LIFINITY</a>
-    </section>
+  <div class="section-heading">
+    <h2>Move forward with purpose.</h2>
+    <p>Small steps can create meaningful progress.</p>
+  </div>
 
-    <section class="features" id="features">
-      <article class="feature">
-        <h2>01 — Clarity</h2>
-        <p>Understand what matters to you and find direction for your next steps.</p>
-      </article>
-      <article class="feature">
-        <h2>02 — Structure</h2>
-        <p>Bring more organization and clarity into your everyday life.</p>
-      </article>
-      <article class="feature">
-        <h2>03 — Progress</h2>
-        <p>Turn your goals into practical actions and meaningful progress.</p>
-      </article>
-    </section>
-  </main>
+  <section class="features" id="features">
+    <article class="feature">
+      <h2>01 — Clarity</h2>
+      <p>Understand what matters to you and find direction for your next steps.</p>
+    </article>
+    <article class="feature">
+      <h2>02 — Structure</h2>
+      <p>Bring more organization and clarity into your everyday life.</p>
+    </article>
+    <article class="feature">
+      <h2>03 — Progress</h2>
+      <p>Turn your goals into practical actions and meaningful progress.</p>
+    </article>
+  </section>
+</main>
 
-  <footer>
-    © 2026 LIFINITY. Built for meaningful progress.
-  </footer>
+<section id="app">
+  <button class="back-link" onclick="showHome()">← Back to homepage</button>
 
+  <div class="app-top">
+    <div>
+      <div class="eyebrow">YOUR PERSONAL SPACE</div>
+      <h2>My LIFINITY</h2>
+    </div>
+    <button class="button secondary" onclick="showHome()">Log out</button>
+  </div>
+
+  <div class="app-nav">
+    <button class="tab active" data-view="dashboard" onclick="switchView('dashboard', this)">Dashboard</button>
+    <button class="tab" data-view="tasks" onclick="switchView('tasks', this)">My tasks</button>
+    <button class="tab" data-view="goals" onclick="switchView('goals', this)">My goals</button>
+  </div>
+
+  <div class="view active" id="dashboard">
+    <div class="welcome-card">
+      <div class="eyebrow">WELCOME TO YOUR SPACE</div>
+      <h3>Every step counts.</h3>
+      <p>Make today a little more intentional. Start with one thing that matters.</p>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h3>My tasks</h3>
+        <p>Tasks completed</p>
+        <div class="stat" id="taskStat">0 / 0</div>
+        <div class="progress-track"><div class="progress-fill" id="taskProgress"></div></div>
+        <button class="action-link" onclick="switchView('tasks')">Open my tasks →</button>
+      </div>
+      <div class="panel">
+        <h3>My goals</h3>
+        <p>Goals I'm working towards</p>
+        <div class="stat" id="goalStat">0</div>
+        <button class="action-link" onclick="switchView('goals')">Open my goals →</button>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h3>A small reminder</h3>
+      <p>You don't have to do everything at once. Choose one useful next step and begin.</p>
+    </div>
+  </div>
+
+  <div class="view" id="tasks">
+    <div class="panel">
+      <h3>My tasks</h3>
+      <p>Write down what you want to get done. You can mark tasks complete when you're finished.</p>
+      <form class="add-row" id="taskForm">
+        <input id="taskInput" type="text" maxlength="120" placeholder="Add a new task..." required>
+        <button class="button" type="submit">Add task</button>
+      </form>
+      <div class="list" id="taskList"></div>
+    </div>
+  </div>
+
+  <div class="view" id="goals">
+    <div class="panel">
+      <h3>My goals</h3>
+      <p>Give something important to you a place in your plans.</p>
+      <form class="add-row" id="goalForm">
+        <input id="goalInput" type="text" maxlength="120" placeholder="What is your goal?" required>
+        <button class="button" type="submit">Add goal</button>
+      </form>
+      <div class="list" id="goalList"></div>
+    </div>
+  </div>
+
+  <p class="notice">This is an early LIFINITY prototype. Your tasks and goals are stored only in this browser on this device. They are not synced to an account or other devices.</p>
+</section>
+
+<footer>
+  © 2026 LIFINITY. Built for meaningful progress.
+</footer>
+
+<script>
+const STORAGE_TASKS = "lifinity_tasks_v1";
+const STORAGE_GOALS = "lifinity_goals_v1";
+
+function loadData(key) {
+  try {
+    const data = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+let tasks = loadData(STORAGE_TASKS);
+let goals = loadData(STORAGE_GOALS);
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_TASKS, JSON.stringify(tasks));
+    localStorage.setItem(STORAGE_GOALS, JSON.stringify(goals));
+  } catch {
+    alert("Your browser could not save this data. Check your browser storage settings.");
+  }
+}
+
+function showHome() {
+  document.getElementById("home").style.display = "block";
+  document.getElementById("app").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openApp() {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function switchView(name, button) {
+  document.querySelectorAll(".view").forEach(view => {
+    view.classList.toggle("active", view.id === name);
+  });
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.toggle("active", tab.dataset.view === name);
+  });
+  if (button) button.classList.add("active");
+  renderAll();
+}
+
+function renderTasks() {
+  const list = document.getElementById("taskList");
+  list.innerHTML = "";
+
+  if (tasks.length === 0) {
+    list.innerHTML = '<div class="empty">No tasks yet. Add your first task above.</div>';
+    return;
+  }
+
+  tasks.forEach(task => {
+    const item = document.createElement("div");
+    item.className = "list-item" + (task.done ? " done" : "");
+
+    const text = document.createElement("span");
+    text.className = "item-text";
+    text.textContent = task.text;
+
+    const actions = document.createElement("div");
+    actions.className = "item-actions";
+
+    const toggle = document.createElement("button");
+    toggle.className = "small-btn";
+    toggle.textContent = task.done ? "Undo" : "Done";
+    toggle.setAttribute("aria-label", task.done ? "Mark task incomplete" : "Mark task complete");
+    toggle.onclick = () => {
+      task.done = !task.done;
+      saveData();
+      renderAll();
+    };
+
+    const remove = document.createElement("button");
+    remove.className = "small-btn delete";
+    remove.textContent = "Delete";
+    remove.onclick = () => {
+      tasks = tasks.filter(t => t.id !== task.id);
+      saveData();
+      renderAll();
+    };
+
+    actions.append(toggle, remove);
+    item.append(text, actions);
+    list.appendChild(item);
+  });
+}
+
+function renderGoals() {
+  const list = document.getElementById("goalList");
+  list.innerHTML = "";
+
+  if (goals.length === 0) {
+    list.innerHTML = '<div class="empty">No goals yet. Add something you want to work towards.</div>';
+    return;
+  }
+
+  goals.forEach(goal => {
+    const item = document.createElement("div");
+    item.className = "list-item";
+
+    const text = document.createElement("span");
+    text.className = "item-text";
+    text.textContent = goal.text;
+
+    const remove = document.createElement("button");
+    remove.className = "small-btn delete";
+    remove.textContent = "Delete";
+    remove.onclick = () => {
+      goals = goals.filter(g => g.id !== goal.id);
+      saveData();
+      renderAll();
+    };
+
+    item.append(text, remove);
+    list.appendChild(item);
+  });
+}
+
+function renderDashboard() {
+  const completed = tasks.filter(task => task.done).length;
+  const total = tasks.length;
+  const percentage = total ? (completed / total) * 100 : 0;
+
+  document.getElementById("taskStat").textContent = completed + " / " + total;
+  document.getElementById("goalStat").textContent = goals.length;
+  document.getElementById("taskProgress").style.width = percentage + "%";
+}
+
+function renderAll() {
+  renderTasks();
+  renderGoals();
+  renderDashboard();
+}
+
+document.getElementById("taskForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const input = document.getElementById("taskInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  tasks.push({
+    id: Date.now() + Math.random(),
+    text,
+    done: false
+  });
+
+  saveData();
+  input.value = "";
+  renderAll();
+});
+
+document.getElementById("goalForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const input = document.getElementById("goalInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  goals.push({
+    id: Date.now() + Math.random(),
+    text
+  });
+
+  saveData();
+  input.value = "";
+  renderAll();
+});
+
+renderAll();
+</script>
 </body>
 </html>
