@@ -4,425 +4,249 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="LIFINITY helps you organize your life, reach your goals and make meaningful progress.">
-<title>LIFINITY — Your life. Your progress.</title>
-
+<meta name="description" content="LIFINITY helps you make space for what matters and move forward in your own way.">
+<title>LIFINITY — Make room for what matters.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #101713;
-  --panel: #17211b;
-  --panel2: #1d2a22;
-  --green: #b6dfbf;
-  --green2: #a6d9b2;
-  --text: #f5f7f3;
-  --muted: #aebbb2;
-  --border: #2d3b32;
-  --danger: #e69b9b;
+:root{
+  --paper:#f7f3ec;--paper-deep:#eee7dc;--ink:#28251f;--muted:#777166;
+  --clay:#bd765f;--clay-dark:#9f5d49;--line:#e4dbcf;--white:#fffdf9;
+  --sage:#a9aa91;--shadow:0 18px 50px rgba(67,49,35,.08);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: Inter, Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+button,input{font:inherit}button{cursor:pointer}
+a{color:inherit}
+.site-header{max-width:1320px;margin:auto;padding:26px 6%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-size:21px;font-weight:700;letter-spacing:4px;text-decoration:none}
+.logo-mark{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--clay);margin:0 0 3px 5px}
+nav{display:flex;align-items:center;gap:32px}
+nav a{font-size:13px;text-decoration:none;color:var(--muted);transition:color .2s}
+nav a:hover{color:var(--clay-dark)}
+.nav-cta{padding:10px 17px;border:1px solid var(--line);border-radius:99px;color:var(--ink)}
+.hero{max-width:1320px;margin:0 auto;padding:52px 6% 96px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:6%}
+.hero-copy{padding:30px 0}
+.kicker,.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2.6px;color:var(--clay-dark);font-weight:700}
+.kicker{margin-bottom:26px}
+h1,h2,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:500}
+h1{font-size:clamp(54px,7vw,94px);line-height:1.04;letter-spacing:-2.7px;max-width:650px}
+h1 em{color:var(--clay);font-weight:500}
+.hero-copy .description{max-width:470px;margin:28px 0 32px;color:#686257;font-size:16px;line-height:1.9}
+.actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 23px;border:0;border-radius:99px;background:var(--clay);color:white;text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 8px 20px rgba(189,118,95,.18);transition:transform .2s,background .2s}
+.button:hover{background:var(--clay-dark);transform:translateY(-2px)}
+.button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.text-link{font-size:13px;text-decoration:none;color:var(--muted)}
+.hero-art{position:relative;min-height:570px}
+.hero-photo{position:absolute;inset:0 7% 0 0;border-radius:48% 48% 8px 8px;overflow:hidden;background:#d7c6ae}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78)}
+.photo-note{position:absolute;right:0;bottom:42px;width:190px;padding:20px;background:var(--white);box-shadow:var(--shadow);font-family:"Playfair Display",Georgia,serif;font-size:18px;line-height:1.35;transform:rotate(2deg)}
+.photo-note span{display:block;margin-top:10px;font:10px "DM Sans",sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.art-caption{position:absolute;left:0;bottom:12px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.intro-strip{background:var(--paper-deep);padding:26px 6%;display:flex;justify-content:center;gap:55px;flex-wrap:wrap;color:#645e53;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}
+.intro-strip span:before{content:"✳";color:var(--clay);margin-right:11px}
+.section{max-width:1320px;margin:auto;padding:105px 6%}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px}
+.section-top h2{font-size:clamp(38px,5vw,58px);line-height:1.1;max-width:580px}
+.section-top p{max-width:300px;color:var(--muted);font-size:13px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{min-height:255px;padding:30px;background:rgba(255,253,249,.7);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;justify-content:space-between}
+.feature-number{font-family:"Playfair Display",serif;font-size:19px;color:var(--clay)}
+.feature h3{font-family:"Playfair Display",serif;font-size:27px;font-weight:500;margin:25px 0 9px}
+.feature p{font-size:13px;color:var(--muted);max-width:290px}
+.feature-mark{align-self:flex-end;font-family:"Playfair Display",serif;font-size:34px;color:#c7b9a7}
+.manifesto{background:#35372f;color:#f8f2e8;padding:100px 8%;text-align:center}
+.manifesto .eyebrow{color:#d8a18c}
+.manifesto h2{max-width:800px;margin:20px auto;font-size:clamp(38px,5vw,64px);line-height:1.15}
+.manifesto p{max-width:550px;margin:20px auto 0;color:#d3cfc5;font-size:14px}
+footer{padding:28px 6%;display:flex;justify-content:space-between;gap:20px;max-width:1320px;margin:auto;color:var(--muted);font-size:11px}
+#app{display:none;max-width:1320px;margin:auto;padding:28px 6% 100px}
+.back-link{border:0;background:none;color:var(--muted);font-size:12px;margin:0 0 28px}
+.app-top{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:32px}
+.app-top h2{font-size:48px;line-height:1.1}
+.app-top .eyebrow{margin-bottom:9px}
+.app-nav{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:26px}
+.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 16px;border-radius:99px;font-size:12px}
+.tab.active,.tab:hover{background:var(--white);border-color:var(--line);color:var(--clay-dark)}
+.view{display:none}.view.active{display:block}
+.welcome-card{position:relative;overflow:hidden;background:#e9dfd1;padding:34px 38px;margin-bottom:20px;min-height:190px}
+.welcome-card:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(159,93,73,.25);border-radius:50%;right:7%;top:-90px}
+.welcome-card .eyebrow{color:var(--clay-dark)}
+.welcome-card h3{font:500 35px "Playfair Display",Georgia,serif;margin:8px 0}
+.welcome-card p{color:#6e665b;font-size:13px;max-width:470px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.panel{background:var(--white);border:1px solid var(--line);padding:25px;min-width:0}
+.panel h3{font:500 24px "Playfair Display",Georgia,serif;margin-bottom:7px}
+.panel p{color:var(--muted);font-size:12px}
+.stat{font:500 38px "Playfair Display",Georgia,serif;color:var(--clay-dark);margin-top:10px}
+.progress-track{height:5px;background:#eee7dc;border-radius:20px;overflow:hidden;margin-top:15px}
+.progress-fill{height:100%;width:0;background:var(--clay);border-radius:20px;transition:width .3s}
+.action-link{display:inline-block;margin-top:17px;color:var(--clay-dark);background:none;border:0;font-size:12px;text-decoration:underline;text-underline-offset:4px}
+.list{display:grid;gap:9px;margin-top:18px}
+.list-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;background:#f8f4ee;border:1px solid var(--line)}
+.list-item .item-text{min-width:0;overflow-wrap:anywhere;font-size:13px}
+.list-item.done .item-text{text-decoration:line-through;color:#9a9388}
+.item-actions{display:flex;gap:7px;flex-shrink:0}
+.small-btn{border:1px solid var(--line);background:var(--white);color:var(--clay-dark);border-radius:99px;padding:6px 11px;font-size:10px}
+.small-btn.delete{color:#a65d57}
+.add-row{display:flex;gap:9px;margin-top:18px}
+.add-row input{flex:1;min-width:0;background:#fffdf9;color:var(--ink);border:1px solid var(--line);padding:12px 14px;outline:none;border-radius:2px;font-size:13px}
+.add-row input:focus{border-color:var(--clay)}
+.empty{color:var(--muted);padding:15px 0;font-size:13px}
+.notice{color:var(--muted);font-size:11px;margin-top:22px}
+.app-logout{padding:10px 17px}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;padding-top:35px;gap:25px}
+ .hero-art{min-height:420px;max-width:620px;width:100%;margin:auto}
+ .hero-photo{inset:0 9% 0 5%}
+ .section-top{display:block}.section-top p{margin-top:18px}
+ .feature-grid{grid-template-columns:1fr}
+ .feature{min-height:210px}
 }
-button, input { font: inherit; }
-button { cursor: pointer; }
-header {
-  max-width: 1200px;
-  margin: auto;
-  padding: 24px 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-.logo {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  color: var(--text);
-  text-decoration: none;
-}
-nav { display: flex; gap: 25px; align-items: center; }
-nav a {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 14px;
-}
-nav a:hover { color: var(--green); }
-.hero {
-  max-width: 1200px;
-  min-height: 70vh;
-  margin: auto;
-  padding: 90px 6%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-}
-.tag {
-  color: var(--green2);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 12px;
-  margin-bottom: 25px;
-}
-h1 {
-  font-size: clamp(48px, 8vw, 88px);
-  line-height: 1.08;
-  letter-spacing: -4px;
-  max-width: 850px;
-}
-h1 span { color: var(--green); }
-.description {
-  color: #bdc9c0;
-  font-size: 18px;
-  max-width: 540px;
-  margin: 30px 0;
-}
-.button {
-  display: inline-block;
-  background: var(--green);
-  color: #142019;
-  padding: 14px 25px;
-  border: 0;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 700;
-  transition: .2s;
-}
-.button:hover { background: #d0efd6; transform: translateY(-2px); }
-.button.secondary {
-  background: transparent;
-  color: var(--green);
-  border: 1px solid var(--border);
-}
-.button.secondary:hover { background: var(--panel2); }
-.features {
-  max-width: 1200px;
-  margin: auto;
-  padding: 40px 6% 100px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-}
-.feature {
-  padding: 28px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--panel);
-}
-.feature h2 { font-size: 19px; margin-bottom: 12px; }
-.feature p { color: var(--muted); font-size: 14px; }
-.section-heading {
-  max-width: 1200px;
-  margin: auto;
-  padding: 0 6%;
-}
-.section-heading h2 { font-size: 32px; }
-.section-heading p { color: var(--muted); margin-top: 6px; }
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #829087;
-  border-top: 1px solid #29352d;
-  font-size: 13px;
-}
-
-/* APP */
-#app {
-  display: none;
-  min-height: 75vh;
-  max-width: 1200px;
-  margin: auto;
-  padding: 35px 6% 90px;
-}
-.app-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-bottom: 30px;
-}
-.eyebrow {
-  color: var(--green2);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 11px;
-}
-.app-top h2 { font-size: 30px; }
-.app-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 25px;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 14px;
-}
-.tab {
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--muted);
-  padding: 9px 16px;
-  border-radius: 8px;
-}
-.tab.active, .tab:hover {
-  background: var(--panel2);
-  color: var(--green);
-  border-color: var(--border);
-}
-.view { display: none; }
-.view.active { display: block; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 23px;
-  min-width: 0;
-}
-.panel h3 { font-size: 18px; margin-bottom: 8px; }
-.panel p { color: var(--muted); font-size: 14px; }
-.stat {
-  font-size: 34px;
-  font-weight: 750;
-  color: var(--green);
-  margin-top: 8px;
-}
-.progress-track {
-  height: 9px;
-  background: #2b382f;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 15px;
-}
-.progress-fill {
-  height: 100%;
-  width: 0;
-  background: var(--green);
-  border-radius: 20px;
-  transition: width .3s;
-}
-.action-link {
-  display: inline-block;
-  margin-top: 16px;
-  color: var(--green);
-  background: none;
-  border: 0;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.list {
-  display: grid;
-  gap: 10px;
-  margin-top: 18px;
-}
-.list-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 13px;
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-}
-.list-item .item-text { min-width: 0; overflow-wrap: anywhere; }
-.list-item.done .item-text {
-  text-decoration: line-through;
-  color: #829087;
-}
-.item-actions { display: flex; gap: 7px; flex-shrink: 0; }
-.small-btn {
-  border: 1px solid var(--border);
-  background: #25342a;
-  color: var(--green);
-  border-radius: 7px;
-  padding: 6px 10px;
-}
-.small-btn.delete { color: var(--danger); }
-.add-row {
-  display: flex;
-  gap: 9px;
-  margin-top: 18px;
-}
-.add-row input {
-  flex: 1;
-  min-width: 0;
-  background: #101713;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px;
-  outline: none;
-}
-.add-row input:focus { border-color: var(--green); }
-.empty {
-  color: #829087;
-  padding: 15px 0;
-  font-size: 14px;
-}
-.back-link {
-  color: var(--green);
-  background: none;
-  border: 0;
-  margin-bottom: 20px;
-}
-.notice {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 20px;
-}
-.welcome-card {
-  background: linear-gradient(130deg, #20372a, #17211b 75%);
-  border: 1px solid #3b5743;
-  padding: 28px;
-  border-radius: 15px;
-  margin-bottom: 20px;
-}
-.welcome-card p { color: #c1d1c5; }
-.welcome-card h3 { font-size: 25px; margin: 5px 0; }
-
-@media(max-width: 650px) {
-  header { padding: 20px 5%; }
-  nav { gap: 13px; }
-  nav a { font-size: 12px; }
-  .hero { padding: 65px 6%; min-height: 65vh; }
-  h1 { letter-spacing: -2px; }
-  .grid { grid-template-columns: 1fr; }
-  .add-row { flex-direction: column; }
-  .app-top h2 { font-size: 25px; }
+@media(max-width:560px){
+ .site-header{padding:20px 5%}.logo{font-size:18px;letter-spacing:3px}
+ nav{gap:13px}nav a{font-size:11px}.nav-cta{padding:8px 11px}
+ .hero{padding:30px 6% 65px}
+ h1{font-size:54px;letter-spacing:-1.7px}
+ .hero-copy .description{font-size:14px}
+ .hero-art{min-height:360px}
+ .photo-note{width:145px;padding:14px;font-size:15px;bottom:25px}
+ .intro-strip{gap:14px;padding:20px 6%;font-size:9px}
+ .section{padding:72px 6%}
+ .manifesto{padding:75px 7%}
+ footer{display:block;text-align:center}footer span{display:block;margin:5px}
+ .app-top{align-items:start}.app-top h2{font-size:37px}
+ .grid{grid-template-columns:1fr}
+ .add-row{flex-direction:column}
+ .welcome-card{padding:26px 23px}
+ .welcome-card h3{font-size:29px}
+ .app-top .button{padding:9px 13px;font-size:11px}
 }
 </style>
 </head>
-
 <body>
-<header>
-  <a class="logo" href="#" onclick="showHome(); return false;">LIFINITY</a>
+<header class="site-header">
+  <a class="logo" href="#" onclick="showHome();return false;">LIFINITY<span class="logo-mark"></span></a>
   <nav>
-    <a href="#about" onclick="showHome()">About</a>
-    <a href="#features" onclick="showHome()">Features</a>
-    <a href="#app" onclick="openApp()">My LIFINITY</a>
+    <a href="#about" onclick="showHome()">Our approach</a>
+    <a href="#features" onclick="showHome()">What matters</a>
+    <a class="nav-cta" href="#app" onclick="openApp()">My LIFINITY ↗</a>
   </nav>
 </header>
 
 <main id="home">
   <section class="hero" id="about">
-    <div class="tag">A new way to move forward</div>
-    <h1>Your life.<br>Your goals.<br><span>Your progress.</span></h1>
-    <p class="description">
-      Life is full of possibilities. LIFINITY helps you bring
-      structure to your everyday life, understand your goals
-      and turn meaningful ideas into real progress.
-    </p>
-    <button class="button" onclick="openApp()">Get started</button>
+    <div class="hero-copy">
+      <div class="kicker">A little more room for life</div>
+      <h1>Make room for <em>what matters.</em></h1>
+      <p class="description">Life doesn't come with a manual. LIFINITY helps you find your direction, bring a little more order to everyday life and take the next step — in a way that feels right for you.</p>
+      <div class="actions">
+        <button class="button" onclick="openApp()">Explore your space <span>↗</span></button>
+        <a class="text-link" href="#features">A thoughtful way forward ↓</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1470252649378-9c29740cfa8?auto=format&fit=crop&w=1200&q=85" alt="Soft morning sunlight across a peaceful landscape" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#cbb99f,#e7d8c3 55%,#a7a28b)'">
+      </div>
+      <div class="art-caption">A life, shaped by you · 001</div>
+      <div class="photo-note">Your pace.<br>Your priorities.<br>Your kind of progress.<span>The LIFINITY perspective</span></div>
+    </div>
   </section>
 
-  <div class="section-heading">
-    <h2>Move forward with purpose.</h2>
-    <p>Small steps can create meaningful progress.</p>
+  <div class="intro-strip">
+    <span>Less noise</span><span>More clarity</span><span>Small meaningful steps</span>
   </div>
 
-  <section class="features" id="features">
-    <article class="feature">
-      <h2>01 — Clarity</h2>
-      <p>Understand what matters to you and find direction for your next steps.</p>
-    </article>
-    <article class="feature">
-      <h2>02 — Structure</h2>
-      <p>Bring more organization and clarity into your everyday life.</p>
-    </article>
-    <article class="feature">
-      <h2>03 — Progress</h2>
-      <p>Turn your goals into practical actions and meaningful progress.</p>
-    </article>
+  <section class="section" id="features">
+    <div class="section-top">
+      <div>
+        <div class="kicker">The things that make a difference</div>
+        <h2>A more thoughtful way to move through life.</h2>
+      </div>
+      <p>Not about doing everything. About making space for the things that matter to you.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature">
+        <div class="feature-number">01 / Find your clarity</div>
+        <div><h3>Know what matters.</h3><p>Take a step back, understand your priorities and find a direction that feels like yours.</p></div>
+        <div class="feature-mark">✳</div>
+      </article>
+      <article class="feature">
+        <div class="feature-number">02 / Find your rhythm</div>
+        <div><h3>Make space for it.</h3><p>Bring your plans, everyday tasks and bigger intentions into a rhythm that works for you.</p></div>
+        <div class="feature-mark">↗</div>
+      </article>
+      <article class="feature">
+        <div class="feature-number">03 / Keep becoming</div>
+        <div><h3>Move at your pace.</h3><p>Notice the small steps, learn as you go and build progress that means something to you.</p></div>
+        <div class="feature-mark">〰</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <div class="eyebrow">A thought to take with you</div>
+    <h2>“You don't need to have it all figured out to begin.”</h2>
+    <p>One honest next step is enough. LIFINITY is here to help you find it — and make it your own.</p>
   </section>
 </main>
 
 <section id="app">
   <button class="back-link" onclick="showHome()">← Back to homepage</button>
-
   <div class="app-top">
-    <div>
-      <div class="eyebrow">YOUR PERSONAL SPACE</div>
-      <h2>My LIFINITY</h2>
-    </div>
-    <button class="button secondary" onclick="showHome()">Log out</button>
+    <div><div class="eyebrow">A space that's yours</div><h2>My LIFINITY</h2></div>
+    <button class="button secondary app-logout" onclick="showHome()">Back to home</button>
   </div>
-
   <div class="app-nav">
-    <button class="tab active" data-view="dashboard" onclick="switchView('dashboard', this)">Dashboard</button>
-    <button class="tab" data-view="tasks" onclick="switchView('tasks', this)">My tasks</button>
-    <button class="tab" data-view="goals" onclick="switchView('goals', this)">My goals</button>
+    <button class="tab active" data-view="dashboard" onclick="switchView('dashboard',this)">Overview</button>
+    <button class="tab" data-view="tasks" onclick="switchView('tasks',this)">My tasks</button>
+    <button class="tab" data-view="goals" onclick="switchView('goals',this)">My goals</button>
   </div>
-
   <div class="view active" id="dashboard">
     <div class="welcome-card">
-      <div class="eyebrow">WELCOME TO YOUR SPACE</div>
-      <h3>Every step counts.</h3>
-      <p>Make today a little more intentional. Start with one thing that matters.</p>
+      <div class="eyebrow">A fresh page, whenever you need one</div>
+      <h3>Start where you are.</h3>
+      <p>You don't have to do everything at once. Choose one thing that matters and take it from there.</p>
     </div>
-
     <div class="grid">
       <div class="panel">
-        <h3>My tasks</h3>
-        <p>Tasks completed</p>
+        <h3>Things in motion</h3><p>Tasks you've completed</p>
         <div class="stat" id="taskStat">0 / 0</div>
         <div class="progress-track"><div class="progress-fill" id="taskProgress"></div></div>
-        <button class="action-link" onclick="switchView('tasks')">Open my tasks →</button>
+        <button class="action-link" onclick="switchView('tasks')">See my tasks →</button>
       </div>
       <div class="panel">
-        <h3>My goals</h3>
-        <p>Goals I'm working towards</p>
+        <h3>What you're working towards</h3><p>Your current goals</p>
         <div class="stat" id="goalStat">0</div>
-        <button class="action-link" onclick="switchView('goals')">Open my goals →</button>
+        <button class="action-link" onclick="switchView('goals')">See my goals →</button>
       </div>
     </div>
-
     <div class="panel" style="margin-top:18px">
-      <h3>A small reminder</h3>
-      <p>You don't have to do everything at once. Choose one useful next step and begin.</p>
+      <h3>A gentle reminder</h3><p>Progress doesn't have to be loud to be real. Give yourself room to begin, adjust and keep going.</p>
     </div>
   </div>
-
   <div class="view" id="tasks">
     <div class="panel">
-      <h3>My tasks</h3>
-      <p>Write down what you want to get done. You can mark tasks complete when you're finished.</p>
-      <form class="add-row" id="taskForm">
-        <input id="taskInput" type="text" maxlength="120" placeholder="Add a new task..." required>
-        <button class="button" type="submit">Add task</button>
-      </form>
+      <h3>My tasks</h3><p>Give the things on your mind a place to land. You can mark each task complete when you're done.</p>
+      <form class="add-row" id="taskForm"><input id="taskInput" type="text" maxlength="120" placeholder="What would you like to get done?" required><button class="button" type="submit">Add a task ↗</button></form>
       <div class="list" id="taskList"></div>
     </div>
   </div>
-
   <div class="view" id="goals">
     <div class="panel">
-      <h3>My goals</h3>
-      <p>Give something important to you a place in your plans.</p>
-      <form class="add-row" id="goalForm">
-        <input id="goalInput" type="text" maxlength="120" placeholder="What is your goal?" required>
-        <button class="button" type="submit">Add goal</button>
-      </form>
+      <h3>My goals</h3><p>Keep the things you're moving towards somewhere you can come back to.</p>
+      <form class="add-row" id="goalForm"><input id="goalInput" type="text" maxlength="120" placeholder="Something you'd like to work towards..." required><button class="button" type="submit">Add a goal ↗</button></form>
       <div class="list" id="goalList"></div>
     </div>
   </div>
-
   <p class="notice">This is an early LIFINITY prototype. Your tasks and goals are stored only in this browser on this device. They are not synced to an account or other devices.</p>
 </section>
 
-<footer>
-  © 2026 LIFINITY. Built for meaningful progress.
-</footer>
+<footer><span>© 2026 LIFINITY</span><span>Make room for what matters.</span></footer>
 
 <script>
 const STORAGE_TASKS = "lifinity_tasks_v1";
@@ -432,11 +256,8 @@ function loadData(key) {
   try {
     const data = JSON.parse(localStorage.getItem(key) || "[]");
     return Array.isArray(data) ? data : [];
-  } catch {
-    return [];
-  }
+  } catch { return []; }
 }
-
 let tasks = loadData(STORAGE_TASKS);
 let goals = loadData(STORAGE_GOALS);
 
@@ -448,156 +269,64 @@ function saveData() {
     alert("Your browser could not save this data. Check your browser storage settings.");
   }
 }
-
 function showHome() {
   document.getElementById("home").style.display = "block";
   document.getElementById("app").style.display = "none";
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-
 function openApp() {
   document.getElementById("home").style.display = "none";
   document.getElementById("app").style.display = "block";
   renderAll();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-
 function switchView(name, button) {
-  document.querySelectorAll(".view").forEach(view => {
-    view.classList.toggle("active", view.id === name);
-  });
-  document.querySelectorAll(".tab").forEach(tab => {
-    tab.classList.toggle("active", tab.dataset.view === name);
-  });
-  if (button) button.classList.add("active");
+  document.querySelectorAll(".view").forEach(view => view.classList.toggle("active",view.id===name));
+  document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active",tab.dataset.view===name));
+  if(button) button.classList.add("active");
   renderAll();
 }
-
 function renderTasks() {
-  const list = document.getElementById("taskList");
-  list.innerHTML = "";
-
-  if (tasks.length === 0) {
-    list.innerHTML = '<div class="empty">No tasks yet. Add your first task above.</div>';
-    return;
-  }
-
-  tasks.forEach(task => {
-    const item = document.createElement("div");
-    item.className = "list-item" + (task.done ? " done" : "");
-
-    const text = document.createElement("span");
-    text.className = "item-text";
-    text.textContent = task.text;
-
-    const actions = document.createElement("div");
-    actions.className = "item-actions";
-
-    const toggle = document.createElement("button");
-    toggle.className = "small-btn";
-    toggle.textContent = task.done ? "Undo" : "Done";
-    toggle.setAttribute("aria-label", task.done ? "Mark task incomplete" : "Mark task complete");
-    toggle.onclick = () => {
-      task.done = !task.done;
-      saveData();
-      renderAll();
-    };
-
-    const remove = document.createElement("button");
-    remove.className = "small-btn delete";
-    remove.textContent = "Delete";
-    remove.onclick = () => {
-      tasks = tasks.filter(t => t.id !== task.id);
-      saveData();
-      renderAll();
-    };
-
-    actions.append(toggle, remove);
-    item.append(text, actions);
-    list.appendChild(item);
+  const list=document.getElementById("taskList");list.innerHTML="";
+  if(tasks.length===0){list.innerHTML='<div class="empty">Nothing here yet. Add one small next step above.</div>';return;}
+  tasks.forEach(task=>{
+    const item=document.createElement("div");item.className="list-item"+(task.done?" done":"");
+    const text=document.createElement("span");text.className="item-text";text.textContent=task.text;
+    const actions=document.createElement("div");actions.className="item-actions";
+    const toggle=document.createElement("button");toggle.className="small-btn";toggle.textContent=task.done?"Undo":"Done";
+    toggle.setAttribute("aria-label",task.done?"Mark task incomplete":"Mark task complete");
+    toggle.onclick=()=>{task.done=!task.done;saveData();renderAll();};
+    const remove=document.createElement("button");remove.className="small-btn delete";remove.textContent="Delete";
+    remove.onclick=()=>{tasks=tasks.filter(t=>t.id!==task.id);saveData();renderAll();};
+    actions.append(toggle,remove);item.append(text,actions);list.appendChild(item);
   });
 }
-
 function renderGoals() {
-  const list = document.getElementById("goalList");
-  list.innerHTML = "";
-
-  if (goals.length === 0) {
-    list.innerHTML = '<div class="empty">No goals yet. Add something you want to work towards.</div>';
-    return;
-  }
-
-  goals.forEach(goal => {
-    const item = document.createElement("div");
-    item.className = "list-item";
-
-    const text = document.createElement("span");
-    text.className = "item-text";
-    text.textContent = goal.text;
-
-    const remove = document.createElement("button");
-    remove.className = "small-btn delete";
-    remove.textContent = "Delete";
-    remove.onclick = () => {
-      goals = goals.filter(g => g.id !== goal.id);
-      saveData();
-      renderAll();
-    };
-
-    item.append(text, remove);
-    list.appendChild(item);
+  const list=document.getElementById("goalList");list.innerHTML="";
+  if(goals.length===0){list.innerHTML='<div class="empty">No goals added yet. What would you like to make space for?</div>';return;}
+  goals.forEach(goal=>{
+    const item=document.createElement("div");item.className="list-item";
+    const text=document.createElement("span");text.className="item-text";text.textContent=goal.text;
+    const remove=document.createElement("button");remove.className="small-btn delete";remove.textContent="Delete";
+    remove.onclick=()=>{goals=goals.filter(g=>g.id!==goal.id);saveData();renderAll();};
+    item.append(text,remove);list.appendChild(item);
   });
 }
-
 function renderDashboard() {
-  const completed = tasks.filter(task => task.done).length;
-  const total = tasks.length;
-  const percentage = total ? (completed / total) * 100 : 0;
-
-  document.getElementById("taskStat").textContent = completed + " / " + total;
-  document.getElementById("goalStat").textContent = goals.length;
-  document.getElementById("taskProgress").style.width = percentage + "%";
+  const completed=tasks.filter(task=>task.done).length,total=tasks.length;
+  document.getElementById("taskStat").textContent=completed+" / "+total;
+  document.getElementById("goalStat").textContent=goals.length;
+  document.getElementById("taskProgress").style.width=(total?(completed/total)*100:0)+"%";
 }
-
-function renderAll() {
-  renderTasks();
-  renderGoals();
-  renderDashboard();
-}
-
-document.getElementById("taskForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const input = document.getElementById("taskInput");
-  const text = input.value.trim();
-  if (!text) return;
-
-  tasks.push({
-    id: Date.now() + Math.random(),
-    text,
-    done: false
-  });
-
-  saveData();
-  input.value = "";
-  renderAll();
+function renderAll(){renderTasks();renderGoals();renderDashboard();}
+document.getElementById("taskForm").addEventListener("submit",event=>{
+  event.preventDefault();const input=document.getElementById("taskInput"),text=input.value.trim();if(!text)return;
+  tasks.push({id:Date.now()+Math.random(),text,done:false});saveData();input.value="";renderAll();
 });
-
-document.getElementById("goalForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const input = document.getElementById("goalInput");
-  const text = input.value.trim();
-  if (!text) return;
-
-  goals.push({
-    id: Date.now() + Math.random(),
-    text
-  });
-
-  saveData();
-  input.value = "";
-  renderAll();
+document.getElementById("goalForm").addEventListener("submit",event=>{
+  event.preventDefault();const input=document.getElementById("goalInput"),text=input.value.trim();if(!text)return;
+  goals.push({id:Date.now()+Math.random(),text});saveData();input.value="";renderAll();
 });
-
 renderAll();
 </script>
 </body>
