@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LIFINITY helps you organize your life, reach your goals and make meaningful progress.">
+  <title>LIFINITY — Your life. Your progress.</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #101713;
+      color: #f5f7f3;
+      line-height: 1.6;
+    }
+
+    header {
+      max-width: 1200px;
+      margin: auto;
+      padding: 28px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    nav { display: flex; gap: 30px; }
+
+    nav a {
+      color: #c1ccc4;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .hero {
+      max-width: 1200px;
+      min-height: 75vh;
+      margin: auto;
+      padding: 100px 6%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .tag {
+      color: #a6d9b2;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 8vw, 88px);
+      line-height: 1.08;
+      letter-spacing: -4px;
+      max-width: 850px;
+    }
+
+    h1 span { color: #a6d9b2; }
+
+    .description {
+      color: #bdc9c0;
+      font-size: 18px;
+      max-width: 540px;
+      margin: 30px 0;
+    }
+
+    .button {
+      display: inline-block;
+      background: #b6dfbf;
+      color: #142019;
+      padding: 15px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .button:hover { background: #d0efd6; transform: translateY(-2px); }
+
+    .features {
+      max-width: 1200px;
+      margin: auto;
+      padding: 60px 6% 100px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .feature {
+      padding: 28px;
+      border: 1px solid #2d3b32;
+      border-radius: 14px;
+      background: #17211b;
+    }
+
+    .feature h2 { font-size: 19px; margin-bottom: 12px; }
+    .feature p { color: #aebbb2; font-size: 14px; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #829087;
+      border-top: 1px solid #29352d;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      nav { gap: 12px; }
+      nav a { font-size: 12px; }
+      h1 { letter-spacing: -2px; }
+      .hero { padding-top: 70px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">LIFINITY</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="tag">A new way to move forward</div>
+      <h1>Your life.<br>Your goals.<br><span>Your progress.</span></h1>
+      <p class="description">
+        Life is full of possibilities. LIFINITY helps you bring
+        structure to your everyday life, understand your goals
+        and turn meaningful ideas into real progress.
+      </p>
+      <a class="button" href="#features">Discover LIFINITY</a>
+    </section>
+
+    <section class="features" id="features">
+      <article class="feature">
+        <h2>01 — Clarity</h2>
+        <p>Understand what matters to you and find direction for your next steps.</p>
+      </article>
+      <article class="feature">
+        <h2>02 — Structure</h2>
+        <p>Bring more organization and clarity into your everyday life.</p>
+      </article>
+      <article class="feature">
+        <h2>03 — Progress</h2>
+        <p>Turn your goals into practical actions and meaningful progress.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 LIFINITY. Built for meaningful progress.
+  </footer>
+
+</body>
+</html>
