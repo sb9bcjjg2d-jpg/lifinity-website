@@ -1,558 +1,382 @@
- 
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f8ff">
-  <title>LIFINITY – Your life. Your goals. Your way.</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --ink: #20233d;
-      --muted: #777b96;
-      --purple: #7667ed;
-      --pink: #f0a6ce;
-      --blue: #a9c8ff;
-      --bg: #f8f8ff;
-    }
-
-    body {
-      font-family: Inter, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-    }
-
-    header {
-      max-width: 1180px;
-      margin: auto;
-      padding: 25px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 850;
-      letter-spacing: -1.5px;
-      color: var(--ink);
-    }
-
-    .logo span { color: var(--purple); }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 27px;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    nav a:hover { color: var(--purple); }
-
-    .language {
-      border: 1px solid #e6e5f2;
-      background: white;
-      padding: 10px 13px;
-      border-radius: 12px;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .hero {
-      max-width: 1180px;
-      margin: auto;
-      padding: 75px 6% 85px;
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      align-items: center;
-      gap: 55px;
-    }
-
-    .tag {
-      display: inline-block;
-      background: #eeebff;
-      color: #6758d8;
-      border-radius: 30px;
-      padding: 9px 15px;
-      font-size: 12px;
-      font-weight: 750;
-      letter-spacing: .5px;
-      margin-bottom: 25px;
-    }
-
-    h1 {
-      font-size: clamp(43px, 6vw, 72px);
-      line-height: 1.06;
-      letter-spacing: -3px;
-      margin-bottom: 24px;
-    }
-
-    h1 span {
-      background: linear-gradient(100deg, #7667ed, #d68cc5);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .intro {
-      max-width: 510px;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.8;
-      margin-bottom: 32px;
-    }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      border: 0;
-      border-radius: 14px;
-      padding: 15px 23px;
-      font-size: 14px;
-      font-weight: 750;
-      cursor: pointer;
-      text-decoration: none;
-      transition: .2s;
-    }
-
-    .primary {
-      background: var(--purple);
-      color: white;
-      box-shadow: 0 9px 22px #7667ed35;
-    }
-
-    .primary:hover {
-      transform: translateY(-2px);
-      background: #6253dc;
-    }
-
-    .secondary {
-      background: white;
-      color: var(--ink);
-      border: 1px solid #e8e7f2;
-    }
-
-    .visual {
-      position: relative;
-      min-height: 390px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .orb {
-      position: absolute;
-      width: 310px;
-      height: 310px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #d8d0ff, #f8d7e9, #cce4ff);
-      filter: blur(1px);
-    }
-
-    .dashboard {
-      position: relative;
-      width: 100%;
-      max-width: 390px;
-      background: #ffffffed;
-      border: 1px solid white;
-      border-radius: 25px;
-      padding: 24px;
-      box-shadow: 0 25px 70px #45416b1c;
-    }
-
-    .dash-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-
-    .dash-top strong { font-size: 17px; }
-
-    .avatar {
-      width: 37px;
-      height: 37px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #b8aaff, #f5bddb);
-      display: grid;
-      place-items: center;
-      font-size: 17px;
-    }
-
-    .welcome {
-      background: linear-gradient(120deg, #7769ec, #a18cf4);
-      color: white;
-      padding: 20px;
-      border-radius: 18px;
-      margin-bottom: 17px;
-    }
-
-    .welcome small { opacity: .8; }
-    .welcome h3 { font-size: 21px; margin: 8px 0; }
-    .welcome p { font-size: 12px; opacity: .85; }
-
-    .dash-label {
-      font-size: 13px;
-      font-weight: 750;
-      margin: 20px 0 12px;
-    }
-
-    .tiles {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 11px;
-    }
-
-    .tile {
-      padding: 15px;
-      background: #f7f6fc;
-      border-radius: 15px;
-    }
-
-    .tile-icon { font-size: 21px; margin-bottom: 9px; }
-    .tile strong { font-size: 12px; display: block; }
-    .tile small { color: var(--muted); font-size: 10px; }
-
-    .features {
-      max-width: 1180px;
-      margin: auto;
-      padding: 35px 6% 90px;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 35px;
-    }
-
-    .section-heading h2 {
-      font-size: 32px;
-      letter-spacing: -1px;
-      margin-bottom: 12px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .feature-card {
-      background: white;
-      border: 1px solid #eeedf6;
-      border-radius: 20px;
-      padding: 25px;
-      transition: .2s;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 15px 35px #39335e0d;
-    }
-
-    .feature-icon {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 15px;
-      font-size: 23px;
-      margin-bottom: 19px;
-      background: #efedff;
-    }
-
-    .feature-card:nth-child(2) .feature-icon { background: #fff0f6; }
-    .feature-card:nth-child(3) .feature-icon { background: #eaf3ff; }
-
-    .feature-card h3 { font-size: 17px; margin-bottom: 10px; }
-    .feature-card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    footer {
-      text-align: center;
-      padding: 27px 15px;
-      border-top: 1px solid #ecebf4;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    @media (max-width: 760px) {
-      header { padding: 20px 5%; }
-      nav a { display: none; }
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 48px;
-        gap: 30px;
-      }
-      .visual { min-height: 350px; }
-      .orb { width: 270px; height: 270px; }
-      .feature-grid { grid-template-columns: 1fr; }
-      h1 { letter-spacing: -2px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f7ff">
+<title>LIFINITY – Your life. Your way.</title>
+<style>
+:root{
+  --bg:#f7f7fc;--white:#fff;--ink:#252640;--muted:#85869c;
+  --purple:#7668eb;--purple2:#9b8cf5;--line:#ecebf4;
+  --pink:#f5d9ec;--blue:#dce9ff;--green:#dff4e9;
+  --shadow:0 12px 40px #33305b0d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.app{min-height:100vh}
+header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#ffffffdf;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px}
+.logo span{color:var(--purple)}
+.header-right{display:flex;align-items:center;gap:12px}
+select,.select{border:1px solid var(--line);background:white;border-radius:12px;padding:11px 13px;color:var(--ink)}
+.btn{border:0;border-radius:13px;padding:13px 20px;font-weight:750;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--purple);color:white;box-shadow:0 7px 20px #7668eb35}
+.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+.text-btn{background:none;border:0;color:var(--purple);font-weight:700;padding:10px}
+main{max-width:1180px;margin:auto;padding:0 6%}
+.hero{min-height:650px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;padding:70px 0}
+.pill{display:inline-flex;background:#eeebff;color:#695cda;padding:9px 14px;border-radius:30px;font-size:12px;font-weight:800;margin-bottom:23px}
+h1{font-size:clamp(44px,6vw,73px);letter-spacing:-3px;line-height:1.06;margin-bottom:24px}
+.gradient{background:linear-gradient(100deg,#7668eb,#d28bc4);background-clip:text;-webkit-background-clip:text;color:transparent}
+.intro{font-size:17px;line-height:1.8;color:var(--muted);max-width:490px;margin-bottom:30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.preview{position:relative;display:grid;place-items:center;min-height:440px}
+.orb{position:absolute;width:340px;height:340px;border-radius:50%;background:linear-gradient(135deg,#d9d2ff,#f7d8ed,#d4e6ff)}
+.preview-card{position:relative;background:#ffffffed;border:1px solid white;padding:24px;border-radius:25px;width:100%;max-width:390px;box-shadow:0 25px 70px #45416b1c}
+.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#b9aaff,#f4c2dd);display:grid;place-items:center}
+.welcome-card{padding:21px;border-radius:18px;background:linear-gradient(120deg,#7668eb,#a18cf4);color:white;margin-bottom:17px}
+.welcome-card small{opacity:.8}.welcome-card h3{font-size:20px;margin:9px 0}
+.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{padding:15px;background:#f7f6fc;border-radius:14px}
+.tile-icon{font-size:22px;margin-bottom:8px}.tile strong{display:block;font-size:13px}.tile small{font-size:11px;color:var(--muted)}
+.section{padding:60px 0 80px}
+.section-title{text-align:center;margin-bottom:32px}
+.section-title h2{font-size:34px;letter-spacing:-1px;margin-bottom:10px}
+.section-title p{color:var(--muted);line-height:1.6}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.feature{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}
+.feature-icon{font-size:25px;width:50px;height:50px;display:grid;place-items:center;background:#efedff;border-radius:15px;margin-bottom:17px}
+.feature h3{margin-bottom:9px}.feature p{font-size:13px;line-height:1.7;color:var(--muted)}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+/* account and onboarding */
+.center-page{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:45px 18px}
+.panel{width:100%;max-width:490px;background:white;padding:35px;border:1px solid var(--line);border-radius:25px;box-shadow:var(--shadow)}
+.panel h2{font-size:29px;letter-spacing:-1px;margin:12px 0}
+.panel>p{color:var(--muted);line-height:1.6;font-size:14px;margin-bottom:25px}
+.panel-logo{font-size:23px;font-weight:900;color:var(--purple);text-align:center}
+.field{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:12px;margin:7px 0 14px;background:white;outline:none}
+.field:focus,textarea:focus{border-color:var(--purple)}
+.field-label{display:block;text-align:left;font-size:12px;font-weight:750;margin-top:8px}
+.full{width:100%}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.choice{padding:14px;background:white;border:1px solid var(--line);border-radius:13px;text-align:left;color:var(--ink)}
+.choice.selected{border:2px solid var(--purple);background:#f3f1ff}
+.choice span{display:block;font-size:20px;margin-bottom:7px}
+.progress{height:6px;border-radius:20px;background:#eeedf5;margin:20px 0}
+.progress div{height:100%;background:var(--purple);border-radius:20%;width:33%;transition:.2s}
+.back{margin-top:15px}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:16px}
+/* dashboard */
+.dashboard{display:grid;grid-template-columns:225px 1fr;min-height:calc(100vh - 76px)}
+.sidebar{background:white;border-right:1px solid var(--line);padding:25px 16px}
+.side-label{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:1px;padding:12px}
+.side-link{display:flex;gap:12px;align-items:center;padding:13px;border-radius:12px;color:#66677f;font-size:13px;font-weight:650;cursor:pointer;margin:3px 0}
+.side-link:hover,.side-link.active{background:#f0eeff;color:var(--purple)}
+.dash-main{padding:35px 4%;max-width:1100px;width:100%;margin:auto}
+.dash-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.dash-heading h1{font-size:32px;letter-spacing:-1px;margin:0}
+.dash-heading p{color:var(--muted);font-size:13px;margin-top:7px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.stat,.content-card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:9px}
+.dash-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:17px}
+.content-card h3{font-size:16px;margin-bottom:15px}
+.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.task:last-child{border:0}
+.task input{accent-color:var(--purple);width:16px;height:16px}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.progress-track{height:9px;background:#efedf7;border-radius:20px;margin:14px 0}
+.progress-track div{height:100%;width:25%;background:var(--purple);border-radius:20px}
+.tool-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{background:#f8f7fd;border:0;border-radius:13px;padding:15px;text-align:left;font-weight:700;color:var(--ink)}
+.tool span{display:block;font-size:21px;margin-bottom:8px}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:13px;padding:14px;resize:vertical;outline:none}
+.chat-response{background:#f3f1ff;border-radius:14px;padding:15px;font-size:13px;line-height:1.7;margin-top:12px}
+.view{display:none}.view.active{display:block}
+.mobile-menu{display:none}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;padding:55px 0;gap:20px}
+ .preview{min-height:390px}.feature-grid{grid-template-columns:1fr}
+ .dashboard{grid-template-columns:1fr}
+ .sidebar{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}
+ .side-label{display:none}.side-link{white-space:nowrap;padding:10px}
+ .dash-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ header{padding:0 4%;height:68px}.logo{font-size:22px}
+ main{padding:0 5%}.hero{min-height:auto}
+ .orb{width:270px;height:270px}.preview-card{padding:18px}
+ .stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}
+ .panel{padding:25px 20px}.dash-main{padding:25px 5%}
+ .dash-heading h1{font-size:26px}
+}
+</style>
 </head>
-
 <body>
-  <header>
-    <div class="logo">LI<span>F</span>INITY.</div>
+<div class="app">
+<header id="siteHeader">
+  <div class="logo">LI<span>F</span>INITY.</div>
+  <div class="header-right">
+    <select id="language" aria-label="Choose language">
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="sr">🇷🇸 Srpski</option>
+      <option value="ar">🇸🇦 العربية</option>
+    </select>
+    <button class="btn secondary" onclick="showPage('login')" data-t="login">Anmelden</button>
+  </div>
+</header>
 
-    <nav>
-      <a href="#features" data-i18n="navFeatures">Features</a>
-      <a href="#about" data-i18n="navAbout">Über uns</a>
-      <select class="language" id="language" aria-label="Sprache auswählen">
-        <option value="de">🇩🇪 Deutsch</option>
-        <option value="en">🇬🇧 English</option>
-        <option value="sr">🇷🇸 Srpski</option>
-        <option value="ar">🇸🇦 العربية</option>
-      </select>
-    </nav>
-  </header>
+<main id="homePage">
+<section class="hero">
+  <div>
+    <div class="pill" data-t="tag">YOUR PERSONAL LIFE PLATFORM</div>
+    <h1 data-t="headline">Dein Leben.<br>Deine Ziele.<br><span class="gradient">Dein Weg.</span></h1>
+    <p class="intro" data-t="intro">Eine intelligentere Art, deinen Alltag zu organisieren, Herausforderungen zu lösen und deinen persönlichen Zielen näherzukommen.</p>
+    <div class="actions">
+      <button class="btn primary" onclick="showPage('signup')" data-t="discover">LIFINITY entdecken →</button>
+      <button class="btn secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})" data-t="explore">Funktionen ansehen</button>
+    </div>
+  </div>
+  <div class="preview">
+    <div class="orb"></div>
+    <div class="preview-card">
+      <div class="preview-top"><strong>LIFINITY</strong><div class="avatar">✦</div></div>
+      <div class="welcome-card"><small data-t="personal">DEIN PERSÖNLICHER BEREICH</small><h3 data-t="welcome">Willkommen in deinem nächsten Kapitel.</h3><small data-t="smallsteps">Kleine Schritte. Bedeutender Fortschritt.</small></div>
+      <strong style="font-size:13px" data-t="lifeplace">Dein Leben an einem Ort</strong>
+      <div class="tile-grid" style="margin-top:13px">
+        <div class="tile"><div class="tile-icon">🎯</div><strong data-t="goals">Meine Ziele</strong><small data-t="future">Plane deine Zukunft</small></div>
+        <div class="tile"><div class="tile-icon">🗓️</div><strong data-t="planner">Mein Planer</strong><small data-t="organize">Organisiere deinen Tag</small></div>
+        <div class="tile"><div class="tile-icon">✧</div><strong data-t="assistant">KI-Assistent</strong><small data-t="nextstep">Finde deinen nächsten Schritt</small></div>
+        <div class="tile"><div class="tile-icon">📊</div><strong data-t="progress">Mein Fortschritt</strong><small data-t="growth">Sieh deine Entwicklung</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="features">
+  <div class="section-title"><h2 data-t="everything">Alles beginnt mit dir.</h2><p data-t="platform">Eine Plattform. Viele Möglichkeiten. Dein persönlicher Weg.</p></div>
+  <div class="feature-grid">
+    <article class="feature"><div class="feature-icon">✧</div><h3 data-t="personalAI">Persönliche KI</h3><p data-t="personalAIText">Erhalte Ideen, Orientierung und praktische Vorschläge für deine alltäglichen Herausforderungen.</p></article>
+    <article class="feature"><div class="feature-icon">🗓️</div><h3 data-t="smartTools">Intelligente Tools</h3><p data-t="smartToolsText">Plane deinen Alltag, organisiere deine Ziele und behalte deine Ideen im Blick.</p></article>
+    <article class="feature"><div class="feature-icon">🌱</div><h3 data-t="yourProgress">Dein Fortschritt</h3><p data-t="yourProgressText">Verfolge deine Pläne und erkenne deine Entwicklung im Laufe der Zeit.</p></article>
+  </div>
+</section>
+</main>
 
-  <main>
-    <section class="hero" id="about">
-      <div>
-        <div class="tag" data-i18n="tag">YOUR PERSONAL LIFE PLATFORM</div>
+<!-- Registration -->
+<section id="signupPage" class="center-page hidden">
+  <div class="panel">
+    <div class="panel-logo">LIFINITY.</div>
+    <h2 data-t="createTitle">Dein nächstes Kapitel beginnt hier.</h2>
+    <p data-t="createText">Erstelle deinen persönlichen Bereich und entdecke, was LIFINITY für dich tun kann.</p>
+    <button class="btn secondary full" onclick="demoMessage('Google-Anmeldung wird später sicher verbunden.')" >Google</button>
+    <button class="btn secondary full" style="margin-top:10px" onclick="demoMessage('Apple-Anmeldung wird später sicher verbunden.')">Apple</button>
+    <div style="text-align:center;color:var(--muted);font-size:12px;margin:17px">— oder mit E-Mail fortfahren —</div>
+    <label class="field-label" for="regName" data-t="yourName">Dein Name</label>
+    <input class="field" id="regName" autocomplete="name" placeholder="Name">
+    <label class="field-label" for="regEmail">E-Mail</label>
+    <input class="field" id="regEmail" type="email" autocomplete="email" placeholder="name@example.com">
+    <button class="btn primary full" onclick="registerDemo()" data-t="continue">Weiter →</button>
+    <p class="note" data-t="demoNotice">Dies ist eine Vorschau. Es wird noch kein echtes Konto erstellt und es werden keine Daten übertragen.</p>
+    <button class="text-btn full" onclick="showPage('home')" data-t="backHome">← Zurück zur Startseite</button>
+  </div>
+</section>
 
-        <h1 data-i18n="headline">
-          Your life.<br>
-          Your goals.<br>
-          <span>Your way.</span>
-        </h1>
+<!-- Login preview -->
+<section id="loginPage" class="center-page hidden">
+  <div class="panel">
+    <div class="panel-logo">LIFINITY.</div>
+    <h2 data-t="loginTitle">Schön, dass du wieder da bist.</h2>
+    <p data-t="loginText">Die echte Anmeldung wird später eingerichtet.</p>
+    <label class="field-label">E-Mail</label>
+    <input class="field" type="email" placeholder="name@example.com">
+    <button class="btn primary full" onclick="demoMessage('Die echte Anmeldung wird in einer späteren Version aktiviert.')" data-t="login">Anmelden</button>
+    <button class="text-btn full" onclick="showPage('signup')" data-t="createAccount">Neues Konto erstellen</button>
+    <button class="text-btn full" onclick="showPage('home')" data-t="backHome">← Zurück zur Startseite</button>
+  </div>
+</section>
 
-        <p class="intro" data-i18n="intro">
-          A smarter way to organize your life, solve everyday challenges
-          and move closer to the person you want to become.
-        </p>
+<!-- Onboarding -->
+<section id="onboardingPage" class="center-page hidden">
+  <div class="panel">
+    <div class="panel-logo">LIFINITY.</div>
+    <div class="progress"><div id="onboardingProgress"></div></div>
+    <div id="onboardingContent"></div>
+    <button class="btn primary full" id="onboardingNext" onclick="nextOnboarding()">Weiter →</button>
+    <button class="text-btn full back" onclick="showPage('home')" data-t="backHome">Zurück</button>
+  </div>
+</section>
 
-        <div class="actions">
-          <a class="btn primary" href="#features" data-i18n="start">
-            Discover LIFINITY →
-          </a>
-          <a class="btn secondary" href="#features" data-i18n="explore">
-            Explore features
-          </a>
+<!-- Dashboard -->
+<section id="dashboardPage" class="hidden">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="side-label">YOUR SPACE</div>
+      <div class="side-link active" onclick="openView('overview',this)">🏠 <span data-t="overview">Übersicht</span></div>
+      <div class="side-link" onclick="openView('goalsView',this)">🎯 <span data-t="myGoals">Meine Ziele</span></div>
+      <div class="side-link" onclick="openView('plannerView',this)">🗓️ <span data-t="myPlanner">Mein Planer</span></div>
+      <div class="side-link" onclick="openView('aiView',this)">✧ <span data-t="aiHelper">KI-Assistent</span></div>
+      <div class="side-link" onclick="openView('toolsView',this)">🧰 <span data-t="myTools">Meine Tools</span></div>
+    </aside>
+    <div class="dash-main">
+      <div class="dash-heading">
+        <div><h1><span data-t="hello">Hallo</span>, <span id="dashName">Alex</span> ✨</h1><p data-t="dashSubtitle">Dein persönlicher Bereich. Dein nächster Schritt beginnt hier.</p></div>
+        <div class="avatar">✦</div>
+      </div>
+
+      <div class="view active" id="overview">
+        <div class="stats">
+          <div class="stat"><small data-t="activeGoals">Aktive Ziele</small><strong id="goalCount">0</strong></div>
+          <div class="stat"><small data-t="tasksToday">Aufgaben heute</small><strong id="taskCount">0</strong></div>
+          <div class="stat"><small data-t="completed">Erledigt</small><strong id="doneCount">0</strong></div>
+        </div>
+        <div class="dash-grid">
+          <div class="content-card"><h3 data-t="todayTasks">Deine Aufgaben</h3><div id="taskList"></div><button class="text-btn" onclick="openView('plannerView',document.querySelectorAll('.side-link')[2])" data-t="allTasks">Alle Aufgaben ansehen →</button></div>
+          <div class="content-card"><h3 data-t="yourJourney">Deine Entwicklung</h3><p style="font-size:13px;color:var(--muted)" data-t="progressText">Jeder kleine Schritt zählt.</p><div class="progress-track"><div id="overallProgress"></div></div><strong id="progressLabel">0%</strong><p class="note" data-t="progressNote">Dein Fortschritt basiert auf den Aufgaben, die du hier erledigst.</p></div>
         </div>
       </div>
 
-      <div class="visual">
-        <div class="orb"></div>
-
-        <div class="dashboard">
-          <div class="dash-top">
-            <strong>LIFINITY</strong>
-            <div class="avatar">✦</div>
-          </div>
-
-          <div class="welcome">
-            <small data-i18n="dashSmall">YOUR PERSONAL SPACE</small>
-            <h3 data-i18n="dashWelcome">Welcome to your next chapter.</h3>
-            <p data-i18n="dashText">Small steps. Meaningful progress.</p>
-          </div>
-
-          <div class="dash-label" data-i18n="dashTitle">Your life, in one place</div>
-
-          <div class="tiles">
-            <div class="tile">
-              <div class="tile-icon">🎯</div>
-              <strong data-i18n="tile1">My goals</strong>
-              <small data-i18n="tile1sub">Plan your future</small>
-            </div>
-            <div class="tile">
-              <div class="tile-icon">🗓️</div>
-              <strong data-i18n="tile2">My planner</strong>
-              <small data-i18n="tile2sub">Organize your day</small>
-            </div>
-            <div class="tile">
-              <div class="tile-icon">✧</div>
-              <strong data-i18n="tile3">AI assistant</strong>
-              <small data-i18n="tile3sub">Find your next step</small>
-            </div>
-            <div class="tile">
-              <div class="tile-icon">📊</div>
-              <strong data-i18n="tile4">My progress</strong>
-              <small data-i18n="tile4sub">See your growth</small>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="features" id="features">
-      <div class="section-heading">
-        <h2 data-i18n="sectionTitle">Everything starts with you.</h2>
-        <p data-i18n="sectionText">
-          One platform. Different possibilities. Your personal journey.
-        </p>
+      <div class="view" id="goalsView">
+        <div class="content-card"><h3 data-t="myGoals">Meine Ziele</h3><p class="note" data-t="goalIntro">Halte fest, was du erreichen möchtest.</p><input class="field" id="goalInput" placeholder="Mein neues Ziel ..."><button class="btn primary" onclick="addGoal()" data-t="addGoal">Ziel hinzufügen</button><div id="goalList" style="margin-top:18px"></div></div>
       </div>
 
-      <div class="feature-grid">
-        <article class="feature-card">
-          <div class="feature-icon">✧</div>
-          <h3 data-i18n="card1Title">Personal AI</h3>
-          <p data-i18n="card1Text">
-            Get ideas, guidance and practical suggestions for your everyday challenges.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">🗓️</div>
-          <h3 data-i18n="card2Title">Smart tools</h3>
-          <p data-i18n="card2Text">
-            Plan your days, organize your goals and make your ideas easier to manage.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">🌱</div>
-          <h3 data-i18n="card3Title">Your progress</h3>
-          <p data-i18n="card3Text">
-            Keep track of your plans and recognize the progress you make over time.
-          </p>
-        </article>
+      <div class="view" id="plannerView">
+        <div class="content-card"><h3 data-t="myPlanner">Mein Planer</h3><p class="note" data-t="plannerIntro">Deine Aufgaben für heute.</p><input class="field" id="taskInput" placeholder="Neue Aufgabe ..."><button class="btn primary" onclick="addTask()" data-t="addTask">Aufgabe hinzufügen</button><div id="fullTaskList" style="margin-top:18px"></div></div>
       </div>
-    </section>
-  </main>
 
-  <footer data-i18n="footer">
-    © 2026 LIFINITY. Your life. Your goals. Your way.
-  </footer>
+      <div class="view" id="aiView">
+        <div class="content-card"><h3 data-t="aiHelper">Dein KI-Assistent ✧</h3><p class="note" data-t="aiIntro">Beschreibe, was dich beschäftigt. Die echte KI-Verbindung folgt in einer späteren Version.</p><textarea id="aiQuestion" placeholder="Wobei brauchst du gerade Unterstützung?"></textarea><button class="btn primary" style="margin-top:12px" onclick="localAI()" data-t="askAI">Absenden</button><div id="aiAnswer"></div></div>
+      </div>
 
-  <script>
-    const translations = {
-      de: {
-        navFeatures: "Funktionen", navAbout: "Über uns",
-        tag: "DEINE PERSÖNLICHE LEBENSPLATTFORM",
-        headline: "Dein Leben.<br>Deine Ziele.<br><span>Dein Weg.</span>",
-        intro: "Eine intelligentere Art, deinen Alltag zu organisieren, Herausforderungen zu lösen und deinen persönlichen Zielen näherzukommen.",
-        start: "LIFINITY entdecken →", explore: "Funktionen ansehen",
-        dashSmall: "DEIN PERSÖNLICHER BEREICH",
-        dashWelcome: "Willkommen in deinem nächsten Kapitel.",
-        dashText: "Kleine Schritte. Bedeutender Fortschritt.",
-        dashTitle: "Dein Leben an einem Ort",
-        tile1: "Meine Ziele", tile1sub: "Plane deine Zukunft",
-        tile2: "Mein Planer", tile2sub: "Organisiere deinen Tag",
-        tile3: "KI-Assistent", tile3sub: "Finde deinen nächsten Schritt",
-        tile4: "Mein Fortschritt", tile4sub: "Sieh deine Entwicklung",
-        sectionTitle: "Alles beginnt mit dir.",
-        sectionText: "Eine Plattform. Viele Möglichkeiten. Dein persönlicher Weg.",
-        card1Title: "Persönliche KI",
-        card1Text: "Erhalte Ideen, Orientierung und praktische Vorschläge für deine alltäglichen Herausforderungen.",
-        card2Title: "Intelligente Tools",
-        card2Text: "Plane deinen Alltag, organisiere deine Ziele und behalte deine Ideen im Blick.",
-        card3Title: "Dein Fortschritt",
-        card3Text: "Verfolge deine Pläne und erkenne deine Entwicklung im Laufe der Zeit.",
-        footer: "© 2026 LIFINITY. Dein Leben. Deine Ziele. Dein Weg."
-      },
-      en: {
-        navFeatures: "Features", navAbout: "About",
-        tag: "YOUR PERSONAL LIFE PLATFORM",
-        headline: "Your life.<br>Your goals.<br><span>Your way.</span>",
-        intro: "A smarter way to organize your life, solve everyday challenges and move closer to your personal goals.",
-        start: "Discover LIFINITY →", explore: "Explore features",
-        dashSmall: "YOUR PERSONAL SPACE",
-        dashWelcome: "Welcome to your next chapter.",
-        dashText: "Small steps. Meaningful progress.",
-        dashTitle: "Your life, in one place",
-        tile1: "My goals", tile1sub: "Plan your future",
-        tile2: "My planner", tile2sub: "Organize your day",
-        tile3: "AI assistant", tile3sub: "Find your next step",
-        tile4: "My progress", tile4sub: "See your growth",
-        sectionTitle: "Everything starts with you.",
-        sectionText: "One platform. Different possibilities. Your personal journey.",
-        card1Title: "Personal AI",
-        card1Text: "Get ideas, guidance and practical suggestions for your everyday challenges.",
-        card2Title: "Smart tools",
-        card2Text: "Plan your days, organize your goals and manage your ideas.",
-        card3Title: "Your progress",
-        card3Text: "Keep track of your plans and recognize your progress over time.",
-        footer: "© 2026 LIFINITY. Your life. Your goals. Your way."
-      },
-      sr: {
-        navFeatures: "Funkcije", navAbout: "O nama",
-        tag: "TVOJA LIČNA ŽIVOTNA PLATFORMA",
-        headline: "Tvoj život.<br>Tvoji ciljevi.<br><span>Tvoj put.</span>",
-        intro: "Pametniji način da organizuješ svoj život, rešavaš svakodnevne izazove i približiš se svojim ciljevima.",
-        start: "Otkrij LIFINITY →", explore: "Istraži funkcije",
-        dashSmall: "TVOJ LIČNI PROSTOR",
-        dashWelcome: "Dobro došao u svoje novo poglavlje.",
-        dashText: "Mali koraci. Značajan napredak.",
-        dashTitle: "Tvoj život na jednom mestu",
-        tile1: "Moji ciljevi", tile1sub: "Planiraj svoju budućnost",
-        tile2: "Moj planer", tile2sub: "Organizuj svoj dan",
-        tile3: "AI asistent", tile3sub: "Pronađi sledeći korak",
-        tile4: "Moj napredak", tile4sub: "Prati svoj razvoj",
-        sectionTitle: "Sve počinje od tebe.",
-        sectionText: "Jedna platforma. Mnogo mogućnosti. Tvoj put.",
-        card1Title: "Lična AI podrška",
-        card1Text: "Dobij ideje i praktične predloge za svakodnevne izazove.",
-        card2Title: "Pametni alati",
-        card2Text: "Planiraj dane, organizuj ciljeve i svoje ideje.",
-        card3Title: "Tvoj napredak",
-        card3Text: "Prati svoje planove i razvoj tokom vremena.",
-        footer: "© 2026 LIFINITY. Tvoj život. Tvoji ciljevi. Tvoj put."
-      },
-      ar: {
-        navFeatures: "المميزات", navAbout: "من نحن",
-        tag: "منصتك الشخصية للحياة",
-        headline: "حياتك.<br>أهدافك.<br><span>طريقك.</span>",
-        intro: "طريقة أذكى لتنظيم حياتك وحل التحديات اليومية والاقتراب من أهدافك الشخصية.",
-        start: "اكتشف LIFINITY →", explore: "استكشف المميزات",
-        dashSmall: "مساحتك الشخصية",
-        dashWelcome: "مرحباً بك في فصلك الجديد.",
-        dashText: "خطوات صغيرة. تقدم مهم.",
-        dashTitle: "حياتك في مكان واحد",
-        tile1: "أهدافي", tile1sub: "خطط لمستقبلك",
-        tile2: "مخططي", tile2sub: "نظم يومك",
-        tile3: "مساعد الذكاء الاصطناعي", tile3sub: "اكتشف خطوتك التالية",
-        tile4: "تقدمي", tile4sub: "تابع تطورك",
-        sectionTitle: "كل شيء يبدأ منك.",
-        sectionText: "منصة واحدة. إمكانيات متعددة. رحلتك الشخصية.",
-        card1Title: "ذكاء اصطناعي شخصي",
-        card1Text: "احصل على أفكار وإرشادات واقتراحات عملية لتحدياتك اليومية.",
-        card2Title: "أدوات ذكية",
-        card2Text: "خطط لأيامك ونظم أهدافك وأفكارك.",
-        card3Title: "تقدمك",
-        card3Text: "تابع خططك ولاحظ تطورك مع مرور الوقت.",
-        footer: "© 2026 LIFINITY. حياتك. أهدافك. طريقك."
-      }
-    };
+      <div class="view" id="toolsView">
+        <div class="content-card"><h3 data-t="myTools">Meine Tools</h3><div class="tool-list">
+          <button class="tool" onclick="openView('plannerView',document.querySelectorAll('.side-link')[2])"><span>🗓️</span><span data-t="dailyPlanner">Tagesplaner</span></button>
+          <button class="tool" onclick="openView('goalsView',document.querySelectorAll('.side-link')[1])"><span>🎯</span><span data-t="goalPlanner">Zielplaner</span></button>
+          <button class="tool" onclick="demoMessage('Die Budgetübersicht kommt in einem späteren Update.')"><span>💰</span><span data-t="budget">Budgetübersicht</span></button>
+          <button class="tool" onclick="demoMessage('Der Gewohnheitstracker kommt in einem späteren Update.')"><span>🌱</span><span data-t="habits">Gewohnheitstracker</span></button>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer id="siteFooter">© 2026 LIFINITY. Your life. Your goals. Your way.</footer>
+</div>
 
-    const languageSelect = document.getElementById("language");
-
-    languageSelect.addEventListener("change", function () {
-      const language = this.value;
-      const words = translations[language];
-
-      document.documentElement.lang = language;
-      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-
-      document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
-        if (words[key]) element.innerHTML = words[key];
-      });
-    });
-  </script>
+<script>
+const translations={
+de:{
+login:"Anmelden",tag:"DEINE PERSÖNLICHE LEBENSPLATTFORM",headline:'Dein Leben.<br>Deine Ziele.<br><span class="gradient">Dein Weg.</span>',
+intro:"Eine intelligentere Art, deinen Alltag zu organisieren, Herausforderungen zu lösen und deinen persönlichen Zielen näherzukommen.",discover:"LIFINITY entdecken →",explore:"Funktionen ansehen",personal:"DEIN PERSÖNLICHER BEREICH",welcome:"Willkommen in deinem nächsten Kapitel.",smallsteps:"Kleine Schritte. Bedeutender Fortschritt.",lifeplace:"Dein Leben an einem Ort",goals:"Meine Ziele",future:"Plane deine Zukunft",planner:"Mein Planer",organize:"Organisiere deinen Tag",assistant:"KI-Assistent",nextstep:"Finde deinen nächsten Schritt",progress:"Mein Fortschritt",growth:"Sieh deine Entwicklung",everything:"Alles beginnt mit dir.",platform:"Eine Plattform. Viele Möglichkeiten. Dein persönlicher Weg.",personalAI:"Persönliche KI",personalAIText:"Erhalte Ideen, Orientierung und praktische Vorschläge für deine alltäglichen Herausforderungen.",smartTools:"Intelligente Tools",smartToolsText:"Plane deinen Alltag, organisiere deine Ziele und behalte deine Ideen im Blick.",yourProgress:"Dein Fortschritt",yourProgressText:"Verfolge deine Pläne und erkenne deine Entwicklung im Laufe der Zeit.",createTitle:"Dein nächstes Kapitel beginnt hier.",createText:"Erstelle deinen persönlichen Bereich und entdecke, was LIFINITY für dich tun kann.",yourName:"Dein Name",continue:"Weiter →",demoNotice:"Dies ist eine Vorschau. Es wird noch kein echtes Konto erstellt und es werden keine Daten übertragen.",backHome:"← Zurück zur Startseite",loginTitle:"Schön, dass du wieder da bist.",loginText:"Die echte Anmeldung wird später eingerichtet.",createAccount:"Neues Konto erstellen",overview:"Übersicht",myGoals:"Meine Ziele",myPlanner:"Mein Planer",aiHelper:"KI-Assistent",myTools:"Meine Tools",hello:"Hallo",dashSubtitle:"Dein persönlicher Bereich. Dein nächster Schritt beginnt hier.",activeGoals:"Aktive Ziele",tasksToday:"Aufgaben heute",completed:"Erledigt",todayTasks:"Deine Aufgaben",allTasks:"Alle Aufgaben ansehen →",yourJourney:"Deine Entwicklung",progressText:"Jeder kleine Schritt zählt.",progressNote:"Dein Fortschritt basiert auf den Aufgaben, die du hier erledigst.",goalIntro:"Halte fest, was du erreichen möchtest.",addGoal:"Ziel hinzufügen",plannerIntro:"Deine Aufgaben für heute.",addTask:"Aufgabe hinzufügen",aiIntro:"Beschreibe, was dich beschäftigt. Die echte KI-Verbindung folgt in einer späteren Version.",askAI:"Absenden",dailyPlanner:"Tagesplaner",goalPlanner:"Zielplaner",budget:"Budgetübersicht",habits:"Gewohnheitstracker",step1:"Was möchtest du mit LIFINITY verbessern?",step2:"Welche Lebensbereiche sind dir wichtig?",step3:"Was beschreibt dich gerade am besten?",school:"Schule / Studium",work:"Arbeit / Karriere",personal:"Persönliche Entwicklung",health:"Alltag & Wohlbefinden",money:"Finanzen",relationships:"Freunde & Beziehungen",organization:"Organisation",student:"Ich lerne oder studiere",working:"Ich arbeite",both:"Beides",exploring:"Ich finde noch meinen Weg",finish:"Mein Dashboard erstellen",choose:"Wähle alles aus, was zu dir passt.",chooseOne:"Wähle die Antwort, die am besten passt.",goalPlaceholder:"Mein neues Ziel ...",taskPlaceholder:"Neue Aufgabe ...",aiPlaceholder:"Wobei brauchst du gerade Unterstützung?",welcomeUser:"Willkommen bei LIFINITY",onboardDone:"Dein persönlicher Bereich ist bereit!",emptyGoals:"Noch keine Ziele hinzugefügt.",emptyTasks:"Noch keine Aufgaben hinzugefügt.",aiLocal:"Danke, dass du das mit mir teilst. Diese Vorschau hat noch keine echte KI-Verbindung. Wir werden später einen sicheren KI-Assistenten integrieren. Ein guter erster Schritt könnte sein, dein Anliegen in kleinere, überschaubare Schritte aufzuteilen."
+},
+en:{
+login:"Log in",tag:"YOUR PERSONAL LIFE PLATFORM",headline:'Your life.<br>Your goals.<br><span class="gradient">Your way.</span>',intro:"A smarter way to organize your life, solve everyday challenges and move closer to your personal goals.",discover:"Discover LIFINITY →",explore:"Explore features",personal:"YOUR PERSONAL SPACE",welcome:"Welcome to your next chapter.",smallsteps:"Small steps. Meaningful progress.",lifeplace:"Your life, in one place",goals:"My goals",future:"Plan your future",planner:"My planner",organize:"Organize your day",assistant:"AI assistant",nextstep:"Find your next step",progress:"My progress",growth:"See your growth",everything:"Everything starts with you.",platform:"One platform. Different possibilities. Your personal journey.",personalAI:"Personal AI",personalAIText:"Get ideas, guidance and practical suggestions for everyday challenges.",smartTools:"Smart tools",smartToolsText:"Plan your days, organize your goals and manage your ideas.",yourProgress:"Your progress",yourProgressText:"Track your plans and recognize your development over time.",createTitle:"Your next chapter starts here.",createText:"Create your personal space and discover what LIFINITY can do for you.",yourName:"Your name",continue:"Continue →",demoNotice:"This is a preview. No real account is created and no data is transmitted.",backHome:"← Back to homepage",loginTitle:"Welcome back.",loginText:"Real sign-in will be set up later.",createAccount:"Create a new account",overview:"Overview",myGoals:"My goals",myPlanner:"My planner",aiHelper:"AI assistant",myTools:"My tools",hello:"Hello",dashSubtitle:"Your personal space. Your next step starts here.",activeGoals:"Active goals",tasksToday:"Today's tasks",completed:"Completed",todayTasks:"Your tasks",allTasks:"View all tasks →",yourJourney:"Your progress",progressText:"Every small step counts.",progressNote:"Your progress is based on tasks you complete here.",goalIntro:"Write down what you want to achieve.",addGoal:"Add goal",plannerIntro:"Your tasks for today.",addTask:"Add task",aiIntro:"Describe what's on your mind. A real AI connection will come in a later version.",askAI:"Send",dailyPlanner:"Daily planner",goalPlanner:"Goal planner",budget:"Budget overview",habits:"Habit tracker",step1:"What would you like to improve with LIFINITY?",step2:"Which areas matter to you?",step3:"Which option describes you best?",school:"School / studies",work:"Work / career",personal:"Personal development",health:"Everyday life & wellbeing",money:"Finances",relationships:"Friends & relationships",organization:"Organization",student:"I'm studying",working:"I'm working",both:"Both",exploring:"I'm still finding my way",finish:"Create my dashboard",choose:"Select everything that fits you.",chooseOne:"Choose the answer that fits best.",goalPlaceholder:"My new goal ...",taskPlaceholder:"New task ...",aiPlaceholder:"How can I support you right now?",welcomeUser:"Welcome to LIFINITY",onboardDone:"Your personal space is ready!",emptyGoals:"No goals added yet.",emptyTasks:"No tasks added yet.",aiLocal:"Thanks for sharing. This preview does not have a real AI connection yet. We will integrate a secure AI assistant later. A useful first step could be breaking your concern into smaller, manageable steps."
+},
+sr:{
+login:"Prijava",tag:"TVOJA LIČNA ŽIVOTNA PLATFORMA",headline:'Tvoj život.<br>Tvoji ciljevi.<br><span class="gradient">Tvoj put.</span>',intro:"Pametniji način da organizuješ svoj život, rešavaš svakodnevne izazove i približiš se svojim ciljevima.",discover:"Otkrij LIFINITY →",explore:"Istraži funkcije",personal:"TVOJ LIČNI PROSTOR",welcome:"Dobro došao u svoje novo poglavlje.",smallsteps:"Mali koraci. Značajan napredak.",lifeplace:"Tvoj život na jednom mestu",goals:"Moji ciljevi",future:"Planiraj budućnost",planner:"Moj planer",organize:"Organizuj svoj dan",assistant:"AI asistent",nextstep:"Pronađi sledeći korak",progress:"Moj napredak",growth:"Prati svoj razvoj",everything:"Sve počinje od tebe.",platform:"Jedna platforma. Mnogo mogućnosti. Tvoj lični put.",personalAI:"Lična AI podrška",personalAIText:"Dobij ideje, smernice i praktične predloge za svakodnevne izazove.",smartTools:"Pametni alati",smartToolsText:"Planiraj dane, organizuj ciljeve i svoje ideje.",yourProgress:"Tvoj napredak",yourProgressText:"Prati svoje planove i razvoj tokom vremena.",createTitle:"Tvoje novo poglavlje počinje ovde.",createText:"Kreiraj svoj lični prostor i otkrij šta LIFINITY može da učini za tebe.",yourName:"Tvoje ime",continue:"Nastavi →",demoNotice:"Ovo je probna verzija. Pravi nalog još nije napravljen i podaci se ne šalju.",backHome:"← Nazad na početnu",loginTitle:"Drago nam je što si ponovo tu.",loginText:"Prava prijava biće omogućena kasnije.",createAccount:"Kreiraj novi nalog",overview:"Pregled",myGoals:"Moji ciljevi",myPlanner:"Moj planer",aiHelper:"AI asistent",myTools:"Moji alati",hello:"Zdravo",dashSubtitle:"Tvoj lični prostor. Tvoj sledeći korak počinje ovde.",activeGoals:"Aktivni ciljevi",tasksToday:"Današnji zadaci",completed:"Završeno",todayTasks:"Tvoji zadaci",allTasks:"Pogledaj sve zadatke →",yourJourney:"Tvoj napredak",progressText:"Svaki mali korak je važan.",progressNote:"Napredak se zasniva na zadacima koje ovde završiš.",goalIntro:"Zapiši šta želiš da postigneš.",addGoal:"Dodaj cilj",plannerIntro:"Tvoji zadaci za danas.",addTask:"Dodaj zadatak",aiIntro:"Opiši šta ti je na umu. Prava AI veza dolazi kasnije.",askAI:"Pošalji",dailyPlanner:"Dnevni planer",goalPlanner:"Planer ciljeva",budget:"Pregled budžeta",habits:"Praćenje navika",step1:"Šta želiš da poboljšaš uz LIFINITY?",step2:"Koje oblasti su ti važne?",step3:"Koja opcija te najbolje opisuje?",school:"Škola / studije",work:"Posao / karijera",personal:"Lični razvoj",health:"Svakodnevni život i dobrobit",money:"Finansije",relationships:"Prijatelji i odnosi",organization:"Organizacija",student:"Učim ili studiram",working:"Radim",both:"Oboje",exploring:"Još pronalazim svoj put",finish:"Napravi moj dashboard",choose:"Izaberi sve što ti odgovara.",chooseOne:"Izaberi odgovor koji te najbolje opisuje.",goalPlaceholder:"Moj novi cilj ...",taskPlaceholder:"Novi zadatak ...",aiPlaceholder:"Kako mogu sada da ti pomognem?",welcomeUser:"Dobro došao u LIFINITY",onboardDone:"Tvoj lični prostor je spreman!",emptyGoals:"Još nema ciljeva.",emptyTasks:"Još nema zadataka.",aiLocal:"Hvala ti što si to podelio. Ova verzija još nema pravu AI vezu. Kasnije ćemo dodati sigurnog AI asistenta. Koristan prvi korak može biti da svoju brigu podeliš na manje korake."
+},
+ar:{
+login:"تسجيل الدخول",tag:"منصتك الشخصية للحياة",headline:'حياتك.<br>أهدافك.<br><span class="gradient">طريقك.</span>',intro:"طريقة أذكى لتنظيم حياتك وحل التحديات اليومية والاقتراب من أهدافك الشخصية.",discover:"اكتشف LIFINITY ←",explore:"استكشف المميزات",personal:"مساحتك الشخصية",welcome:"مرحباً بك في فصلك الجديد.",smallsteps:"خطوات صغيرة. تقدم مهم.",lifeplace:"حياتك في مكان واحد",goals:"أهدافي",future:"خطط لمستقبلك",planner:"مخططي",organize:"نظم يومك",assistant:"مساعد الذكاء الاصطناعي",nextstep:"اكتشف خطوتك التالية",progress:"تقدمي",growth:"تابع تطورك",everything:"كل شيء يبدأ منك.",platform:"منصة واحدة. إمكانيات متعددة. رحلتك الشخصية.",personalAI:"ذكاء اصطناعي شخصي",personalAIText:"احصل على أفكار وإرشادات واقتراحات عملية لتحدياتك اليومية.",smartTools:"أدوات ذكية",smartToolsText:"خطط لأيامك ونظم أهدافك وأفكارك.",yourProgress:"تقدمك",yourProgressText:"تابع خططك ولاحظ تطورك مع مرور الوقت.",createTitle:"فصلك الجديد يبدأ هنا.",createText:"أنشئ مساحتك الشخصية واكتشف ما يمكن أن تقدمه لك LIFINITY.",yourName:"اسمك",continue:"متابعة ←",demoNotice:"هذه نسخة تجريبية. لم يتم إنشاء حساب حقيقي ولا يتم إرسال البيانات.",backHome:"العودة إلى الصفحة الرئيسية ←",loginTitle:"مرحباً بعودتك.",loginText:"سيتم إعداد تسجيل الدخول الحقيقي لاحقاً.",createAccount:"إنشاء حساب جديد",overview:"نظرة عامة",myGoals:"أهدافي",myPlanner:"مخططي",aiHelper:"مساعد الذكاء الاصطناعي",myTools:"أدواتي",hello:"مرحباً",dashSubtitle:"مساحتك الشخصية. خطوتك التالية تبدأ هنا.",activeGoals:"الأهداف النشطة",tasksToday:"مهام اليوم",completed:"مكتمل",todayTasks:"مهامك",allTasks:"عرض جميع المهام ←",yourJourney:"تقدمك",progressText:"كل خطوة صغيرة مهمة.",progressNote:"يعتمد تقدمك على المهام التي تنجزها هنا.",goalIntro:"اكتب ما تريد تحقيقه.",addGoal:"إضافة هدف",plannerIntro:"مهامك لهذا اليوم.",addTask:"إضافة مهمة",aiIntro:"صف ما يشغل بالك. سيتم ربط الذكاء الاصطناعي الحقيقي لاحقاً.",askAI:"إرسال",dailyPlanner:"مخطط يومي",goalPlanner:"مخطط الأهداف",budget:"نظرة على الميزانية",habits:"متتبع العادات",step1:"ما الذي تريد تحسينه باستخدام LIFINITY؟",step2:"ما المجالات المهمة بالنسبة لك؟",step3:"أي خيار يصفك بشكل أفضل؟",school:"المدرسة / الدراسة",work:"العمل / المهنة",personal:"التطوير الشخصي",health:"الحياة اليومية والرفاهية",money:"المالية",relationships:"الأصدقاء والعلاقات",organization:"التنظيم",student:"أنا أدرس",working:"أنا أعمل",both:"كلاهما",exploring:"ما زلت أبحث عن طريقي",finish:"إنشاء لوحة التحكم",choose:"اختر كل ما يناسبك.",chooseOne:"اختر الإجابة الأقرب إليك.",goalPlaceholder:"هدفي الجديد ...",taskPlaceholder:"مهمة جديدة ...",aiPlaceholder:"كيف يمكنني مساعدتك الآن؟",welcomeUser:"مرحباً بك في LIFINITY",onboardDone:"مساحتك الشخصية جاهزة!",emptyGoals:"لم تتم إضافة أهداف بعد.",emptyTasks:"لم تتم إضافة مهام بعد.",aiLocal:"شكراً لمشاركة ذلك. هذه النسخة لا تحتوي بعد على اتصال حقيقي بالذكاء الاصطناعي. سنضيف مساعداً آمناً لاحقاً. قد تكون الخطوة الأولى المفيدة هي تقسيم الأمر إلى خطوات أصغر."
+}
+};
+let currentLang="de",userName="Alex",step=0,selections=[],tasks=[],goals=[];
+function t(key){return translations[currentLang][key]||translations.en[key]||key}
+function setLanguage(lang){
+ currentLang=lang;document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-t]").forEach(el=>{const key=el.dataset.t;if(t(key))el.innerHTML=t(key)});
+ document.getElementById("regName").placeholder=t("yourName");
+ document.getElementById("goalInput").placeholder=t("goalPlaceholder");
+ document.getElementById("taskInput").placeholder=t("taskPlaceholder");
+ document.getElementById("aiQuestion").placeholder=t("aiPlaceholder");
+ renderTasks();renderGoals();
+}
+document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+function showPage(page){
+ ["homePage","signupPage","loginPage","onboardingPage","dashboardPage"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+ document.getElementById("siteFooter").classList.toggle("hidden",page!=="home");
+ document.getElementById("siteHeader").classList.toggle("hidden",page==="dashboard");
+ document.getElementById(page+"Page").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+function demoMessage(msg){alert(msg)}
+function registerDemo(){
+ const name=document.getElementById("regName").value.trim();
+ const email=document.getElementById("regEmail").value.trim();
+ if(!name||!email||!document.getElementById("regEmail").checkValidity()){alert("Bitte gib einen gültigen Namen und eine gültige E-Mail-Adresse ein.");return}
+ userName=name;
+ step=0;selections=[];
+ renderOnboarding();showPage("onboarding");
+}
+const steps=[
+ {title:"step1",items:[["🎯","personal"],["📚","school"],["💼","work"],["🗓️","organization"]],multi:true},
+ {title:"step2",items:[["📚","school"],["💼","work"],["🌱","personal"],["☀️","health"],["💰","money"],["💬","relationships"],["🗓️","organization"]],multi:true},
+ {title:"step3",items:[["🎓","student"],["💻","working"],["🔄","both"],["🌍","exploring"]],multi:false}
+];
+function renderOnboarding(){
+ const s=steps[step];document.getElementById("onboardingProgress").style.width=((step+1)/3*100)+"%";
+ let html=`<h2>${t(s.title)}</h2><p>${t(step===2?"chooseOne":"choose")}</p><div class="choice-grid">`;
+ s.items.forEach(([icon,key])=>html+=`<button class="choice ${selections.includes(key)?"selected":""}" onclick="selectChoice('${key}',${s.multi})"><span>${icon}</span>${t(key)}</button>`);
+ html+="</div>";
+ document.getElementById("onboardingContent").innerHTML=html;
+ document.getElementById("onboardingNext").textContent=step===2?t("finish"):t("continue");
+}
+function selectChoice(key,multi){
+ if(multi){selections=selections.includes(key)?selections.filter(x=>x!==key):[...selections,key]}
+ else{selections=[key]}
+ renderOnboarding();
+}
+function nextOnboarding(){
+ if(step<2){step++;renderOnboarding();return}
+ document.getElementById("dashName").textContent=userName;
+ showPage("dashboard");renderTasks();renderGoals();updateStats();
+}
+function openView(id,el){
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".side-link").forEach(v=>v.classList.remove("active"));
+ if(el)el.classList.add("active");
+}
+function addTask(){
+ const input=document.getElementById("taskInput"),value=input.value.trim();if(!value)return;
+ tasks.push({text:value,done:false});input.value="";renderTasks();updateStats();
+}
+function renderTasks(){
+ const html=tasks.length?tasks.map((task,i)=>`<label class="task ${task.done?"done":""}"><input type="checkbox" ${task.done?"checked":""} onchange="toggleTask(${i})"><span>${escapeHTML(task.text)}</span></label>`).join(""):`<p class="note">${t("emptyTasks")}</p>`;
+ document.getElementById("taskList").innerHTML=html;
+ document.getElementById("fullTaskList").innerHTML=html;
+}
+function toggleTask(i){tasks[i].done=!tasks[i].done;renderTasks();updateStats()}
+function addGoal(){
+ const input=document.getElementById("goalInput"),value=input.value.trim();if(!value)return;
+ goals.push(value);input.value="";renderGoals();updateStats();
+}
+function renderGoals(){
+ const el=document.getElementById("goalList");if(!el)return;
+ el.innerHTML=goals.length?goals.map((goal,i)=>`<div class="task"><span>🎯 ${escapeHTML(goal)}</span><button class="text-btn" onclick="removeGoal(${i})">×</button></div>`).join(""):`<p class="note">${t("emptyGoals")}</p>`;
+}
+function removeGoal(i){goals.splice(i,1);renderGoals();updateStats()}
+function updateStats(){
+ document.getElementById("goalCount").textContent=goals.length;
+ document.getElementById("taskCount").textContent=tasks.length;
+ const done=tasks.filter(x=>x.done).length;
+ document.getElementById("doneCount").textContent=done;
+ const pct=tasks.length?Math.round(done/tasks.length*100):0;
+ document.getElementById("overallProgress").style.width=pct+"%";
+ document.getElementById("progressLabel").textContent=pct+"%";
+}
+function localAI(){
+ const question=document.getElementById("aiQuestion").value.trim();if(!question)return;
+ document.getElementById("aiAnswer").innerHTML=`<div class="chat-response">${escapeHTML(t("aiLocal"))}</div>`;
+}
+function escapeHTML(str){return str.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+setLanguage("de");renderTasks();renderGoals();updateStats();
+</script>
 </body>
 </html>
