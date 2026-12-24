@@ -1,254 +1,332 @@
 
-const habits = [
-  { name: "Workout", progress: 100, color: "#20B978" },
-  { name: "Reading", progress: 65, color: "#3987F7" },
-  { name: "Hydration", progress: 80, color: "#18B9C9" },
-  { name: "Study", progress: 45, color: "#FFC43D" },
-  { name: "Sleep", progress: 90, color: "#8B62EE" },
-  { name: "Planning", progress: 100, color: "#F34E9D" }
-];
-
-const tasks = [
-  "Review today's priorities",
-  "Finish homework",
-  "Work on personal project",
-  "Plan tomorrow"
-];
-
-const navItems = [
-  ["Overview", "Overview"],
-  ["Planner", "Planner"],
-  ["Tasks", "Tasks"],
-  ["Calendar", "Calendar"],
-  ["Goals", "Goals"],
-  ["Finances", "Finances"],
-  ["Wellness", "Wellness"],
-  ["Documents", "Documents"],
-  ["AI Assistant", "AI Assistant"],
-  ["Settings", "Settings"]
-];
-
 const app = document.getElementById("app");
 
-if (app) {
+const navItems = [
+  ["Overview", "overview"],
+  ["Planner", "planner"],
+  ["Tasks", "tasks"],
+  ["Calendar", "calendar"],
+  ["Goals", "goals"],
+  ["Finances", "finances"],
+  ["Wellness", "wellness"],
+  ["Documents", "documents"],
+  ["AI Assistant", "ai"],
+  ["Settings", "settings"],
+  ["Help & Support", "help"]
+];
+
+const icons = {
+  overview: "◫",
+  planner: "▦",
+  tasks: "☷",
+  calendar: "▣",
+  goals: "◎",
+  finances: "€",
+  wellness: "✳",
+  documents: "▤",
+  ai: "✦",
+  settings: "⚙",
+  help: "?"
+};
+
+let activePage = "overview";
+let tasks = [];
+let goals = [];
+let habits = [];
+let moodEntries = [];
+let activities = [];
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function header(title, description) {
+  return `
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL SPACE</p>
+        <h1>${title}</h1>
+        <p>${description}</p>
+      </div>
+      <div class="date-label">${new Date().toLocaleDateString()}</div>
+    </div>
+  `;
+}
+
+function emptyState(title, description) {
+  return `
+    <div class="empty-state">
+      <div class="empty-symbol">＋</div>
+      <h3>${title}</h3>
+      <p>${description}</p>
+    </div>
+  `;
+}
+
+function overviewPage() {
+  return `
+    ${header("Dashboard", "A fresh space for everything that matters to you.")}
+
+    <section class="welcome-card">
+      <div>
+        <span class="eyebrow">WELCOME TO LIFINITY</span>
+        <h2>Your life, your space.</h2>
+        <p>Start building your personal space one step at a time.</p>
+      </div>
+        <div class="welcome-decoration">✦</div>
+    </section>
+
+    <div class="section-heading">
+      <h2>Your overview</h2>
+      <span>YOUR DATA</span>
+    </div>
+
+    <div class="grid">
+      ${metric("Tasks", tasks.length, "tasks", "var(--blue)")}
+      ${metric("Goals", goals.length, "goals", "var(--green)")}
+      ${metric("Habits", habits.length, "habits", "var(--orange)")}
+      ${metric("Activities", activities.length, "activities", "var(--pink)")}
+    </div>
+
+    <div class="content-grid">
+      <section class="panel">
+        <div class="panel-heading">
+          <div><h3>Daily focus</h3><p>Your priorities start here.</p></div>
+        </div>
+        ${tasks.length ? taskList() : emptyState("Nothing planned yet", "Add your first task to get started.")}
+        <button class="primary-button" data-action="add-task">＋ Add a task</button>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div><h3>Your goals</h3><p>Keep your ambitions in sight.</p></div>
+        </div>
+        ${goals.length ? goalList() : emptyState("Make room for your goals", "Add a goal you want to work towards.")}
+        <button class="secondary-button" data-action="add-goal">＋ Add a goal</button>
+      </section>
+    </div>
+
+    <div class="content-grid">
+      <section class="panel">
+        <h3>Habit tracker</h3>
+        <p>Build routines that work for you.</p>
+        ${habits.length ? habitList() : emptyState("Start a new habit", "Your personal habit tracker is ready.")}
+        <button class="secondary-button" data-action="add-habit">＋ Add a habit</button>
+      </section>
+
+      <section class="panel">
+        <h3>Mood tracker</h3>
+        <p>Record how your day feels.</p>
+        ${moodEntries.length ? moodList() : emptyState("Your mood space is empty", "Add your first daily check-in.")}
+        <button class="secondary-button" data-action="add-mood">＋ Add check-in</button>
+      </section>
+    </div>
+  `;
+}
+
+function metric(title, value, page, color) {
+  return `
+    <button class="metric-card" data-page="${page}">
+      <span class="metric-dot" style="background:${color}"></span>
+      <span>${title}</span>
+      <strong>${value}</strong>
+      <small>Created by you</small>
+    </button>
+  `;
+}
+
+function taskList() {
+  return `<div class="item-list">${tasks.map((task, index) => `
+    <label class="item-row">
+      <input type="checkbox" data-task="${index}" ${task.done ? "checked" : ""}>
+      <span class="${task.done ? "completed" : ""}">${escapeHTML(task.name)}</span>
+      <button class="delete-button" data-delete-task="${index}" aria-label="Delete task">×</button>
+    </label>
+  `).join("")}</div>`;
+}
+
+function goalList() {
+  return `<div class="item-list">${goals.map((goal, index) => `
+    <div class="item-row">
+      <span>${escapeHTML(goal)}</span>
+      <button class="delete-button" data-delete-goal="${index}" aria-label="Delete goal">×</button>
+    </div>
+  `).join("")}</div>`;
+}
+
+function habitList() {
+  return `<div class="item-list">${habits.map((habit, index) => `
+    <div class="item-row">
+      <span>${escapeHTML(habit.name)}</span>
+      <button class="delete-button" data-delete-habit="${index}" aria-label="Delete habit">×</button>
+    </div>
+  `).join("")}</div>`;
+}
+
+function moodList() {
+  return `<div class="item-list">${moodEntries.map(entry => `
+    <div class="item-row">
+      <span>${escapeHTML(entry.date)}</span>
+      <strong>${escapeHTML(entry.mood)}</strong>
+    </div>
+  `).join("")}</div>`;
+}
+
+function tasksPage() {
+  return `${header("Tasks", "Organize the things you want to get done.")}
+    <section class="panel">
+      ${tasks.length ? taskList() : emptyState("No tasks yet", "Your task list starts when you add something.")}
+      <button class="primary-button" data-action="add-task">＋ Add a task</button>
+    </section>`;
+}
+
+function goalsPage() {
+  return `${header("Goals", "Turn your ideas into meaningful progress.")}
+    <section class="panel">
+      ${goals.length ? goalList() : emptyState("No goals yet", "Add something you want to achieve.")}
+      <button class="primary-button" data-action="add-goal">＋ Add a goal</button>
+    </section>`;
+}
+
+function habitsPage() {
+  return `${header("Habit Tracker", "Create routines at your own pace.")}
+    <section class="panel">
+      ${habits.length ? habitList() : emptyState("No habits yet", "Choose a habit to begin tracking.")}
+      <button class="primary-button" data-action="add-habit">＋ Add a habit</button>
+    </section>`;
+}
+
+function moodPage() {
+  return `${header("Wellness", "Make space for your daily check-ins.")}
+    <section class="panel">
+      <h3>Mood tracker</h3>
+      ${moodEntries.length ? moodList() : emptyState("No check-ins yet", "Your mood history will appear here.")}
+      <button class="primary-button" data-action="add-mood">＋ Add check-in</button>
+    </section>`;
+}
+
+function simplePage(title, description) {
+  return `${header(title, description)}
+    <section class="panel">
+      ${emptyState("Your space is ready", "This section is waiting for you to add your first entry.")}
+    </section>`;
+}
+
+function pageContent() {
+  switch (activePage) {
+    case "overview": return overviewPage();
+    case "tasks": return tasksPage();
+    case "goals": return goalsPage();
+    case "habits": return habitsPage();
+    case "wellness": return moodPage();
+    case "planner": return simplePage("Planner", "Plan your days in one place.");
+    case "calendar": return simplePage("Calendar", "Keep track of important dates.");
+    case "finances": return simplePage("Finances", "Understand and organize your finances.");
+    case "documents": return simplePage("Documents", "Keep your important documents organized.");
+    case "ai": return simplePage("AI Assistant", "Your personal problem-solving space.");
+    case "settings": return simplePage("Settings", "Manage your personal space.");
+    case "help": return simplePage("Help & Support", "Find guidance and support.");
+    default: return overviewPage();
+  }
+}
+
+function render() {
   app.innerHTML = `
-    <div class="app">
+    <div class="app-layout">
       <aside class="sidebar">
-        <div class="logo">LIFINITY<span>.</span></div>
-        <div class="nav-label">WORKSPACE</div>
-        <nav id="navigation">
-          ${navItems.map((item, i) => `
-            <button class="nav-link ${i === 0 ? "active" : ""}" data-page="${item[0]}">
-              <span>${["▦","◷","✓","▣","◎","＄","✳","▤","✦","⚙"][i]}</span>
-              ${item[1]}
+        <div class="brand"><span class="brand-mark">L</span><span>LIFINITY</span></div>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav>
+          ${navItems.map(([label, page]) => `
+            <button class="nav-link ${activePage === page ? "active" : ""}" data-page="${page}">
+              <span class="nav-icon">${icons[page]}</span>${label}
             </button>
           `).join("")}
         </nav>
-        <div class="nav-label">YOUR SPACE</div>
-        <div class="muted" style="padding:10px">Your personal life hub</div>
+        <div class="sidebar-bottom"><span class="brand-mark small">L</span><span>YOUR PERSONAL SPACE</span></div>
       </aside>
 
-      <main class="main">
-        <header class="topbar">
-          <input class="search" id="search" placeholder="⌕  Search anything..." />
-          <button class="primary-button" id="addTask">+ Add task</button>
-        </header>
-
-        <section id="pageContent">
-          <div style="margin-bottom:26px">
-            <div class="muted" id="todayDate"></div>
-            <h1 class="page-title">Welcome back! ✨</h1>
-            <div class="subtitle">Here's your personal overview for today.</div>
-          </div>
-
-          <div class="grid">
-            <div class="card span-3">
-              <div class="card-heading">Focus time <span style="color:#3987F7">●</span></div>
-              <div class="metric">2h 40m</div>
-              <div class="muted">Time spent focusing</div>
-            </div>
-            <div class="card span-3">
-              <div class="card-heading">Activity streak <span style="color:#FF923E">●</span></div>
-              <div class="metric">7 days</div>
-              <div class="muted">Best streak: 12 days</div>
-            </div>
-            <div class="card span-3">
-              <div class="card-heading">Tasks completed <span style="color:#20B978">●</span></div>
-              <div class="metric" id="taskCount">0 / ${tasks.length}</div>
-              <div class="muted">Your daily progress</div>
-            </div>
-            <div class="card span-3">
-              <div class="card-heading">Weekly goals <span style="color:#F34E9D">●</span></div>
-              <div class="metric">68%</div>
-              <div class="muted">Progress this week</div>
-            </div>
-
-            <div class="card span-7">
-              <div class="card-heading">Activity overview <span class="tag tag-blue">This week</span></div>
-              <div class="metric">28h 40m</div>
-              <div class="muted">Your tracked activity</div>
-              <div class="chart" style="margin-top:20px">
-                ${[["Mon",45,25],["Tue",70,35],["Wed",55,45],["Thu",90,30],["Fri",65,40],["Sat",35,20],["Sun",60,30]].map(d => `
-                  <div class="chart-column">
-                    <div class="chart-bars">
-                      <div class="chart-bar" style="height:${d[1]}%;background:#3987F7"></div>
-                      <div class="chart-bar" style="height:${d[2]}%;background:#FFC43D"></div>
-                    </div>
-                    <div class="chart-label">${d[0]}</div>
-                  </div>
-                `).join("")}
-              </div>
-              <div class="muted" style="margin-top:15px">
-                <span class="color-dot" style="background:#3987F7"></span>Focused time
-                &nbsp;&nbsp;
-                <span class="color-dot" style="background:#FFC43D"></span>Other activities
-              </div>
-            </div>
-
-            <div class="card span-5">
-              <div class="card-heading">Today's habits <span class="tag tag-green">Daily</span></div>
-              <div class="habit-grid" id="habitGrid">
-                ${habits.map((h, i) => `
-                  <div class="habit">
-                    <button class="habit-button" data-habit="${i}" style="border:0;background:none;padding:0">
-                      <svg class="progress-ring" viewBox="0 0 100 100">
-                        <circle class="track" cx="50" cy="50" r="42"></circle>
-                        <circle class="value" cx="50" cy="50" r="42"
-                          stroke="${h.color}"
-                          stroke-dasharray="263.9"
-                          stroke-dashoffset="${263.9 * (1 - h.progress / 100)}"></circle>
-                        <text x="50" y="55" transform="rotate(90 50 50)"
-                          text-anchor="middle" fill="#202438" font-size="17" font-weight="800">
-                          ${h.progress}%
-                        </text>
-                      </svg>
-                    </button>
-                    <span style="font-size:12px;font-weight:700">${h.name}</span>
-                  </div>
-                `).join("")}
-              </div>
-              <div class="muted" style="text-align:center;margin-top:18px">Select a circle to update its progress.</div>
-            </div>
-
-            <div class="card span-6">
-              <div class="card-heading">Today's focus <span class="tag tag-yellow">To do</span></div>
-              <div id="taskList">
-                ${tasks.map((task, i) => `
-                  <label class="task-row">
-                    <input type="checkbox" class="task-check" data-task="${i}">
-                    <span>${task}</span>
-                  </label>
-                `).join("")}
-              </div>
-            </div>
-
-            <div class="card span-6">
-              <div class="card-heading">Upcoming goals <span class="tag tag-pink">In progress</span></div>
-              <div style="margin-bottom:20px">
-                <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px">
-                  <strong>Personal development</strong><strong>75%</strong>
-                </div>
-                <div class="progress-track"><div class="progress-fill" style="width:75%;background:#F34E9D"></div></div>
-              </div>
-              <div style="margin-bottom:20px">
-                <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px">
-                  <strong>Learning goals</strong><strong>50%</strong>
-                </div>
-                <div class="progress-track"><div class="progress-fill" style="width:50%;background:#3987F7"></div></div>
-              </div>
-              <div>
-                <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px">
-                  <strong>Wellness routine</strong><strong>90%</strong>
-                </div>
-                <div class="progress-track"><div class="progress-fill" style="width:90%;background:#20B978"></div></div>
-              </div>
-            </div>
-
-            <div class="card span-12">
-              <div class="card-heading">Your personal space <span class="tag tag-blue">Explore</span></div>
-              <div class="grid">
-                ${[
-                  ["Calendar","Plan your upcoming days","#3987F7"],
-                  ["Finances","Track your money","#20B978"],
-                  ["Wellness","Your personal wellbeing","#F34E9D"],
-                  ["Planner","Organize your schedule","#FF923E"]
-                ].map(item => `
-                  <div class="span-3" style="padding:15px;border-radius:14px;background:${item[2]}12">
-                    <strong>${item[0]}</strong>
-                    <p class="muted">${item[1]}</p>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </section>
+      <main class="main-content">
+        <div class="topbar">
+          <div class="search-box">⌕ <input id="search-input" placeholder="Search your space..." aria-label="Search"></div>
+          <div class="profile-label">My LIFINITY</div>
+        </div>
+        <div class="page-content">${pageContent()}</div>
       </main>
     </div>
   `;
+}
 
-  const date = document.getElementById("todayDate");
-  date.textContent = new Date().toLocaleDateString(undefined, {
-    weekday: "long", year: "numeric", month: "long", day: "numeric"
-  });
+function addItem(type) {
+  const labels = {
+    task: "Enter your new task:",
+    goal: "Enter your new goal:",
+    habit: "Enter your new habit:"
+  };
 
-  function updateTaskCount() {
-    const checked = document.querySelectorAll(".task-check:checked").length;
-    document.getElementById("taskCount").textContent = `${checked} / ${document.querySelectorAll(".task-check").length}`;
+  if (type === "mood") {
+    const mood = prompt("How are you feeling today? (e.g. Calm, Happy, Stressed)");
+    if (mood && mood.trim()) {
+      moodEntries.push({ mood: mood.trim(), date: new Date().toLocaleDateString() });
+    }
+  } else {
+    const value = prompt(labels[type]);
+    if (value && value.trim()) {
+      if (type === "task") tasks.push({ name: value.trim(), done: false });
+      if (type === "goal") goals.push(value.trim());
+      if (type === "habit") habits.push({ name: value.trim() });
+    }
   }
 
-  document.getElementById("taskList").addEventListener("change", updateTaskCount);
-
-  document.getElementById("addTask").addEventListener("click", () => {
-    const name = prompt("What would you like to do?");
-    if (!name || !name.trim()) return;
-
-    const row = document.createElement("label");
-    row.className = "task-row";
-
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.className = "task-check";
-
-    const text = document.createElement("span");
-    text.textContent = name.trim();
-
-    row.append(checkbox, text);
-    document.getElementById("taskList").appendChild(row);
-    updateTaskCount();
-  });
-
-  document.getElementById("habitGrid").addEventListener("click", event => {
-    const button = event.target.closest("[data-habit]");
-    if (!button) return;
-
-    const index = Number(button.dataset.habit);
-    habits[index].progress = Math.min(100, habits[index].progress + 10);
-
-    const circle = button.querySelector(".value");
-    const label = button.querySelector("text");
-
-    circle.style.strokeDashoffset = 263.9 * (1 - habits[index].progress / 100);
-    label.textContent = habits[index].progress;
-  });
-
-  document.getElementById("navigation").addEventListener("click", event => {
-    const button = event.target.closest("[data-page]");
-    if (!button) return;
-
-    document.querySelectorAll(".nav-link").forEach(link => link.classList.remove("active"));
-    button.classList.add("active");
-
-    if (button.dataset.page !== "Overview") {
-      document.querySelector("#pageContent").innerHTML = `
-        <h1 class="page-title">${button.dataset.page}</h1>
-        <p class="subtitle">This section is part of the LIFINITY workspace.</p>
-        <div class="card" style="margin-top:24px">
-          <h3>${button.dataset.page}</h3>
-          <p class="muted">This section will be developed in the next build stages.</p>
-        </div>
-      `;
-    } else {
-      location.reload();
-    }
-  });
+  render();
 }
+
+app.addEventListener("click", event => {
+  const pageButton = event.target.closest("[data-page]");
+  if (pageButton) {
+    activePage = pageButton.dataset.page;
+    render();
+    return;
+  }
+
+  const actionButton = event.target.closest("[data-action]");
+  if (actionButton) {
+    addItem(actionButton.dataset.action.replace("add-", ""));
+    return;
+  }
+
+  const deleteTask = event.target.closest("[data-delete-task]");
+  if (deleteTask) {
+    tasks.splice(Number(deleteTask.dataset.deleteTask), 1);
+    render();
+    return;
+  }
+
+  const deleteGoal = event.target.closest("[data-delete-goal]");
+  if (deleteGoal) {
+    goals.splice(Number(deleteGoal.dataset.deleteGoal), 1);
+    render();
+    return;
+  }
+
+  const deleteHabit = event.target.closest("[data-delete-habit]");
+  if (deleteHabit) {
+    habits.splice(Number(deleteHabit.dataset.deleteHabit), 1);
+    render();
+  }
+});
+
+app.addEventListener("change", event => {
+  if (event.target.matches("[data-task]")) {
+    tasks[Number(event.target.dataset.task)].done = event.target.checked;
+    render();
+  }
+});
+
+render();
