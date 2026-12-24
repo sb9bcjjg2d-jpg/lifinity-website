@@ -29,12 +29,30 @@ const icons = {
   help: "?"
 };
 
+
 let activePage = "overview";
-let tasks = [];
-let goals = [];
-let habits = [];
-let moodEntries = [];
-let activities = [];
+
+function loadData(key) {
+  try {
+    return JSON.parse(localStorage.getItem("lifinity_" + key)) || [];
+  } catch {
+    return [];
+  }
+}
+
+let tasks = loadData("tasks");
+let goals = loadData("goals");
+let habits = loadData("habits");
+let moodEntries = loadData("moods");
+let activities = loadData("activities");
+
+function saveData() {
+  localStorage.setItem("lifinity_tasks", JSON.stringify(tasks));
+  localStorage.setItem("lifinity_goals", JSON.stringify(goals));
+  localStorage.setItem("lifinity_habits", JSON.stringify(habits));
+  localStorage.setItem("lifinity_moods", JSON.stringify(moodEntries));
+  localStorage.setItem("lifinity_activities", JSON.stringify(activities));
+}
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -237,7 +255,8 @@ function pageContent() {
 }
 
 function render() {
-  app.innerHTML = `
+  
+  app.insaveData();nerHTML = `
     <div class="app-layout">
       <aside class="sidebar">
         <div class="brand"><span class="brand-mark">L</span><span>LIFINITY</span></div>
